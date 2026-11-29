@@ -15,4 +15,5 @@ public class Ingredient
     public String getNameIngredient(){
         return nameIngredient;
     }
+    
 }

@@ -8,5 +8,8 @@ public class Recipe extends Book{
     public String getTitle(){
         return title;
     }
-    
+    public ArrayList<Ingredient>addIngredient (Ingredient Ingredient){
+    ingredients.add(Ingredient);
+    return ingredients;
+    }
 }
