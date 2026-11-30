@@ -5,11 +5,11 @@ public class RecipeBookWeb{
     protected String detail;
     protected Scanner scanner;
 
-    protected ArrayList<Tag>tags;
-    protected ArrayList<Ingredient>ingredients;
+    protected ArrayList<String>tags;
+    protected ArrayList<String>ingredients;
 
-    protected static ArrayList<Recipe>recipeBook;
-
+    protected ArrayList<Recipe>recipeBook;
+    public static boolean welcomeTab = false;
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
     public RecipeBookWeb(String title, String detail){
         scanner = new Scanner(System.in);
@@ -18,7 +18,7 @@ public class RecipeBookWeb{
         recipeBook = new ArrayList();
         ingredients = new ArrayList();
         tags = new ArrayList();
-
+        howToPlayAndWelcome();
     }
     // Getter Title
     public String getTitle(){
@@ -28,16 +28,16 @@ public class RecipeBookWeb{
     public String getDetail(){
         return detail;
     }
-    // Getter for Tag Object
-    public ArrayList<Tag> getTags(){
+    // Getter for Tag ArrayList
+    public ArrayList<String> getTags(){
         return tags;
     }
-    //Getter for Ingredient Object
-    public ArrayList<Ingredient> getIngredients(){
+    //Getter for Ingredient ArrayList
+    public ArrayList<String> getIngredients(){
         return ingredients;
     }
     //Getter for Recipe Object
-    public static ArrayList<Recipe> getRecipes(){
+    public ArrayList<Recipe> getRecipes(){
         return recipeBook;
     }
     //Create Recipe directly in RecipeBookWeb
@@ -46,36 +46,36 @@ public class RecipeBookWeb{
         String title = scanner.nextLine();
         System.out.println("Please describe the Recipe");
         String detail = scanner.nextLine();
-
-        Recipe recipe = new Recipe(title, detail);
+        System.out.println("Please enter the number of servings");
+        int servings = scanner.nextInt();
+        scanner.nextLine();
+        Recipe recipe = new Recipe(title, detail, servings);
         recipeBook.add(recipe);
         System.out.println("Recipe has been added to the Recipe Book");
     }
     //Create Ingredient directly in RecipeBookWeb
     public void createIngredient(){
         System.out.println("Please Create the ingredient");
-        String nameIngredient = scanner.nextLine();
-        Ingredient ingredient = new Ingredient(nameIngredient);
+        String ingredient = scanner.nextLine();
         ingredients.add(ingredient);
         System.out.println("Ingredient has been added to the Recipe Book");
     }
     //Create Tag directly in RecipeBookWeb
     public void createTag(){
         System.out.println("Please Create the ingredient");
-        String nameTag = scanner.nextLine();
-        Tag tag = new Tag(nameTag);
+        String tag = scanner.nextLine();
         tags.add(tag);
         System.out.println("Tag has been added to the Recipe Book");
     }
     // Print all existing Tag in RecipeBookWeb
     public void printAllTag(){
-        for(Tag tag: tags){
+        for(String tag: tags){
             System.out.println(tag);
         }
     }
     // Print all existing Ingredient in RecipeBookWeb
     public void printAllIngredient(){
-        for(Ingredient ingredient: ingredients){
+        for(String ingredient: ingredients){
             System.out.println(ingredient);
         }
     }
@@ -105,7 +105,7 @@ public class RecipeBookWeb{
             System.out.println("Recipe not found");
             return;
         }
-        
+
         for(User user : foundRecipe.getUsers()){
             System.out.println(user.getUserAttribute());
             System.out.println("-------------------");
@@ -135,10 +135,10 @@ public class RecipeBookWeb{
         System.out.println("Please enter an existing Ingredient");
         String nameIngredient = scanner.nextLine();
 
-        Ingredient foundIngredient = null;
+        String foundIngredient = null;
 
-        for(Ingredient ingredient : ingredients) {
-            if(ingredient.getNameIngredient().equals(nameIngredient)) {
+        for(String ingredient : ingredients) {
+            if(ingredient.equals(nameIngredient)) {
                 foundIngredient = ingredient;
                 break;
             }
@@ -153,11 +153,18 @@ public class RecipeBookWeb{
             System.out.println("Ingredient already exists in recipe.");
             return;
         }
+        System.out.println("Please enter the amount of ingredient");
+        Double amount = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.println("Please enter the measurement of amount or press Enter to ignore");
+        String measurement = scanner.nextLine();
 
         foundRecipe.addIngredient(foundIngredient);
+        foundRecipe.addAmount(amount);
+        foundRecipe.addMeasurement(measurement);
 
-        System.out.println("Ingredient added successfully");
-
+        System.out.println("Ingredient, Amount and Measurement added successfully");
     }
     //Bring existing Tag in Recipe
     public void addTagInRecipe() {
@@ -181,10 +188,10 @@ public class RecipeBookWeb{
         System.out.println("Please enter an existing Tag");
         String nameTag = scanner.nextLine();
 
-        Tag foundTag = null;
+        String foundTag = null;
 
-        for(Tag tag : tags) {
-            if(tag.getNameTag().equals(nameTag)) {
+        for(String tag : tags) {
+            if(tag.equals(nameTag)) {
                 foundTag = tag;
                 break;
             }
@@ -195,7 +202,7 @@ public class RecipeBookWeb{
             return;
         }
 
-        if(foundRecipe.getIngredients().contains(foundTag)) {
+        if(foundRecipe.getTags().contains(foundTag)) {
             System.out.println("Tag already exists in recipe.");
             return;
         }
@@ -239,6 +246,23 @@ public class RecipeBookWeb{
         foundRecipe.addUser(user);
         System.out.println("User's Comment added sucessfully");
     }
+    //Search a Recipe by its Tag, Serving and/or Ingredient
+    public void searchRecipe(){}
+    //Print a Existing Recipe and Modify their Serving
+    public void modifyServingRecipePreview(){}
+    //How to Play once the System Launch
+    public void howToPlayAndWelcome(){
+        if(welcomeTab == false){
+            System.out.println("Welcome Internet Traveler :3 \n\n");
 
-    
+            String author = "Author: Tyron, Thomas and Vicky";
+            String date = "Date: November 24, 2026";
+            String desc = "Desc: This virtual recipe book will allow you to discover new delicacies to discover and enjoy!";
+
+            System.out.println(author + "\n" + date + "\n" + desc);
+            welcomeTab = true;
+        }
+    }
+    //Just Extra
+    public void IWANTSUPPORTFROMNENE(){}
 }
