@@ -5,6 +5,7 @@ public class Recipe extends RecipeBookWeb{
     private int servings;
     private ArrayList<Double>amounts;
     private ArrayList<String>measurements;
+
     //Recipe Initiate All attribute from RecipeBookWeb with an addition of users<>
     public Recipe(String title, String detail, int servings){
         this.title = title;

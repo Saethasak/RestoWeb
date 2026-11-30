@@ -29,7 +29,7 @@ public class Interface
             
             switch(choice){
                 case 1:
-                    
+                    book.searchRecipe();
                     break;
                 
                 case 2:
@@ -45,7 +45,7 @@ public class Interface
                     break;
                 
                 case 5:
-                    
+                    book.modifyServingRecipePreview();
                     break;
                 
                 case 6:
