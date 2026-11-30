@@ -10,8 +10,9 @@ public class RecipeBookWeb{
 
     protected ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
+
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
-    public RecipeBookWeb(String title, String detail){
+    public RecipeBookWeb(){
         scanner = new Scanner(System.in);
         this.title = title;
         this.detail = detail;
@@ -249,7 +250,27 @@ public class RecipeBookWeb{
     //Search a Recipe by its Tag, Serving and/or Ingredient
     public void searchRecipe(){}
     //Print a Existing Recipe and Modify their Serving
-    public void modifyServingRecipePreview(){}
+    public void modifyServingRecipePreview(){
+        System.out.println("Please enter an existing Recipe Title");
+
+        String title = scanner.nextLine();
+
+        Recipe foundRecipe = null;
+
+        for(Recipe recipe : recipeBook) {
+            if(recipe.getTitle().equals(title)) {
+                foundRecipe = recipe;
+                break;
+            }
+        }
+
+        if(foundRecipe == null) {
+            System.out.println("Recipe not found");
+            return;
+        }
+        String x = foundRecipe.getRecipeAttributeModified();
+        System.out.println(x); 
+    }
     //How to Play once the System Launch
     public void howToPlayAndWelcome(){
         if(welcomeTab == false){

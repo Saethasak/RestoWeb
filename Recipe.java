@@ -5,9 +5,11 @@ public class Recipe extends RecipeBookWeb{
     private int servings;
     private ArrayList<Double>amounts;
     private ArrayList<String>measurements;
+
     //Recipe Initiate All attribute from RecipeBookWeb with an addition of users<>
     public Recipe(String title, String detail, int servings){
-        super(title, detail);
+        this.title = title;
+        this.detail = detail;
         this.servings = servings;
         users = new ArrayList();
         amounts = new ArrayList();
@@ -88,8 +90,10 @@ public class Recipe extends RecipeBookWeb{
         return ingredientList;
     }
     //A Recipe Ingredient detail like Amount, Ingredient and Modify Measurement (Measurement if it is empty change space)
-    public String modGetIngredientList(double changeServingTemp){
-         String ingredientList = "";
+    public String modGetIngredientList(){
+        System.out.println("What is the amount of serving you're looking for");
+        double changeServingTemp = scanner.nextDouble();
+        String ingredientList = "";
 
         for(int i = 0; i < ingredients.size(); i++){
 
@@ -111,8 +115,14 @@ public class Recipe extends RecipeBookWeb{
     
     } 
     //Modify Serving Recipe Temporary and show Recipe detail
-    public String getRecipeAttributeModified(double changeServingTemp){
-        return "Title: ";
+    public String getRecipeAttributeModified(){
+        
+        return "Title: " + title +
+        "\nAverage Rating: " + getAverageRating() +
+        "\nTags: " + tags +
+        "\nServings: " + servings +
+        "\nIngredient:\n" + modGetIngredientList() +
+        "\nDetail: " + detail;
     
     
     
