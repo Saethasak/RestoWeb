@@ -62,7 +62,7 @@ public class RecipeBookWeb{
     }
     //Create Tag directly in RecipeBookWeb
     public void createTag(){
-        System.out.println("Please Create the ingredient");
+        System.out.println("Please Create the tag");
         String tag = scanner.nextLine();
         tags.add(tag);
         System.out.println("Tag has been added to the Recipe Book");
@@ -232,7 +232,7 @@ public class RecipeBookWeb{
         }
         System.out.println("Please Enter your User Name UvU");
         String userName = scanner.nextLine();
-        System.out.println("Please Enter your Rating between 1 and 5");
+        System.out.println("Please Enter your Rating between 0 and 5");
         int rating = scanner.nextInt();
         if(rating < 0 || rating > 5){
             System.out.println("Invalid Rating Score 0,0");
