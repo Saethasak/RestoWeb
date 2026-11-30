@@ -10,8 +10,9 @@ public class RecipeBookWeb{
 
     protected ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
+
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
-    public RecipeBookWeb(String title, String detail){
+    public RecipeBookWeb(){
         scanner = new Scanner(System.in);
         this.title = title;
         this.detail = detail;

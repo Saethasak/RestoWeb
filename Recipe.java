@@ -7,7 +7,8 @@ public class Recipe extends RecipeBookWeb{
     private ArrayList<String>measurements;
     //Recipe Initiate All attribute from RecipeBookWeb with an addition of users<>
     public Recipe(String title, String detail, int servings){
-        super(title, detail);
+        this.title = title;
+        this.detail = detail;
         this.servings = servings;
         users = new ArrayList();
         amounts = new ArrayList();
@@ -111,7 +112,8 @@ public class Recipe extends RecipeBookWeb{
     
     } 
     //Modify Serving Recipe Temporary and show Recipe detail
-    public String getRecipeAttributeModified(double changeServingTemp){
+    public String getRecipeAttributeModified(){
+        double changeServingTemp;
         return "Title: ";
     
     
