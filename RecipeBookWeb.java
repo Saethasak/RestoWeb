@@ -1,14 +1,14 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 public class RecipeBookWeb{
-    protected String title;
-    protected String detail;
-    protected Scanner scanner;
+    private String title;
+    private String detail;
+    private Scanner scanner;
 
-    protected ArrayList<String>tags;
-    protected ArrayList<String>ingredients;
+    private ArrayList<String>tags;
+    private ArrayList<String>ingredients;
 
-    protected ArrayList<Recipe>recipeBook;
+    private ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
 
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
@@ -573,6 +573,9 @@ public class RecipeBookWeb{
             }
         }
     }
+    //The actual search Recipe by filter tags, ingredient, servings
+    
+    //The searchrecipe Interface UwU
     public void searchRecipeInterface()
     {
         int choice = -1;
@@ -591,7 +594,7 @@ public class RecipeBookWeb{
             
             switch(choice){
                 case 1:
-                    findRecipe();
+                    findRecipe(); //Wrong
                     break;
                 
                 case 2:
@@ -603,7 +606,7 @@ public class RecipeBookWeb{
                     break;
                     
                 default:
-                    System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
+                    System.out.println("Invalid choice, please try again and use the numbers displayed above.");
                     break;
             }
             

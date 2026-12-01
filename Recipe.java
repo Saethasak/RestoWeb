@@ -1,10 +1,15 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-public class Recipe extends RecipeBookWeb{
+public class Recipe {
+    private String title;
+    private String detail;
+    private Scanner scanner;
     private ArrayList<User>users;
     private int servings;
     private ArrayList<Double>amounts;
     private ArrayList<String>measurements;
+    private ArrayList<String>tags;
+    private ArrayList<String>ingredients;
 
     //Recipe Initiate All attribute from RecipeBookWeb with an addition of users<>
     public Recipe(String title, String detail, int servings){
@@ -146,7 +151,7 @@ public class Recipe extends RecipeBookWeb{
         return tags;
     }
     
-    public ArrayList<String> getIngredient(){
+    public ArrayList<String> getIngredients(){
         return ingredients;
     }
 }
