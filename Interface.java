@@ -48,7 +48,7 @@ public class Interface
                     break;
                 
                 case 6:
-                    book.createIngredientOrTag();
+                    book.viewAllIngredientOrTag();
                     break;
                 
                 case 7:
@@ -82,7 +82,7 @@ public class Interface
         System.out.println("3. View custom servings");
         System.out.println("4. Create a recipe");
         System.out.println("5. Modify a recipe");
-        System.out.println("6. Create ingredient/tag");
+        System.out.println("6. view all ingredient/tag");
         System.out.println("7. Delete Recipe");
         System.out.println("8. Add a review");
         System.out.println("9. Support");

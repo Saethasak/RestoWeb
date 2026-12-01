@@ -124,13 +124,45 @@ public class RecipeBookWeb{
     }
     // Print all existing Tag in RecipeBookWeb
     public void printAllTag(){
-        for(String tag: tags){
+
+        tags.clear();
+
+        for(Recipe recipe : recipeBook){
+
+            for(String tag :
+            recipe.getTags()){
+
+                if(!tags.contains(tag)){
+                    tags.add(tag);
+                }
+            }
+        }
+
+        for(String tag : tags){
             System.out.println(tag);
         }
     }
-    // Print all existing Ingredient in RecipeBookWeb
+
     public void printAllIngredient(){
-        for(String ingredient: ingredients){
+
+        ingredients.clear();
+
+        for(Recipe recipe : recipeBook){
+
+            for(String ingredient :
+            recipe.getIngredients()){
+
+                if(!ingredients.contains(
+                    ingredient)){
+
+                    ingredients.add(
+                        ingredient
+                    );
+                }
+            }
+        }
+
+        for(String ingredient : ingredients){
             System.out.println(ingredient);
         }
     }
@@ -313,27 +345,29 @@ public class RecipeBookWeb{
         );
     }
     //Create Tag or Ingredient :3
-    public void createIngredientOrTag(){
-        System.out.println("1. Create Ingredient");
-        System.out.println("2. Create Tag");
+    public void viewAllIngredientOrTag(){
+
+        System.out.println("1. View All Ingredients");
+        System.out.println("2. View All Tags");
 
         int choice = scanner.nextInt();
         scanner.nextLine();
 
         switch(choice){
+
             case 1:
-                createIngredient();
+                printAllIngredient();
                 break;
 
             case 2:
-                createTag();
+                printAllTag();
                 break;
 
             default:
-                System.out.println("Invalid choice");
-                break;
+                System.out.println("Invalid Choice");
         }
     }
+    
     //Modified Existing Recipe //VuV// OVERRIDE TIME! 
     public void overrideRecipe(){
         System.out.println("Please enter an existing Recipe Title");
@@ -502,7 +536,7 @@ public class RecipeBookWeb{
             }
         }
     }
-    //Delete Recipe By Elymm
+    //Delete Recipe By Elyms NTE >,<
     public void deleteRecipe(){
         System.out.println("Please enter an existing Recipe Title");
         String title = scanner.nextLine();
