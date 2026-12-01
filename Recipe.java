@@ -141,4 +141,12 @@ public class Recipe extends RecipeBookWeb{
     public ArrayList<String> getMeasurements(){
         return measurements;
     }
+    
+    public ArrayList<String> getTags(){
+        return tags;
+    }
+    
+    public ArrayList<String> getIngredient(){
+        return ingredients;
+    }
 }
