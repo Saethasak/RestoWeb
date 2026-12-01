@@ -4,7 +4,6 @@ public class Interface
 {
     private Scanner scanner; 
     private RecipeBookWeb book = new RecipeBookWeb();
-    private Recipe food;
     
     public Interface()
     {
@@ -37,7 +36,7 @@ public class Interface
                     break;
                 
                 case 3:
-                    food.getRecipeAttributeModified();
+                    book.modifyServingRecipePreview();
                     break;
                 
                 case 4:
@@ -45,15 +44,15 @@ public class Interface
                     break;
                 
                 case 5:
-                    book.modifyServingRecipePreview();
+                    book.overrideRecipe();
                     break;
                 
                 case 6:
-                    book.createIngredient();
+                    book.createIngredientOrTag();
                     break;
                 
                 case 7:
-                    book.createTag();
+                    book.deleteRecipe();
                     break;
                 
                 case 8:
@@ -80,11 +79,11 @@ public class Interface
         System.out.println("Recipe Book Interface");
         System.out.println("1. Search bar");
         System.out.println("2. View all recipes");
-        System.out.println("3. View servings");
+        System.out.println("3. View custom servings");
         System.out.println("4. Create a recipe");
         System.out.println("5. Modify a recipe");
-        System.out.println("6. Create ingredient");
-        System.out.println("7. Create tags");
+        System.out.println("6. Create ingredient/tag");
+        System.out.println("7. Delete Recipe");
         System.out.println("8. Add a review");
         System.out.println("9. Support");
         System.out.println("0. Close the book");

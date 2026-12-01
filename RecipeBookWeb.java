@@ -45,15 +45,69 @@ public class RecipeBookWeb{
     public void createRecipe(){
         System.out.println("Please name your Recipe Title");
         String title = scanner.nextLine();
+
         System.out.println("Please describe the Recipe");
         String detail = scanner.nextLine();
+
         System.out.println("Please enter the number of servings");
         int servings = scanner.nextInt();
         scanner.nextLine();
+
         Recipe recipe = new Recipe(title, detail, servings);
+
+        // Add Ingredients
+        String choice = "y";
+
+        while(choice.equalsIgnoreCase("y")){
+            System.out.println("Would you like to add an ingredient? (y/n)");
+            choice = scanner.nextLine();
+
+            if(choice.equalsIgnoreCase("y")){
+                System.out.println("Enter ingredient name");
+                String ingredient = scanner.nextLine();
+
+                System.out.println("Enter amount");
+                double amount = scanner.nextDouble();
+                scanner.nextLine();
+
+                System.out.println("Enter measurement or press Enter to ignore");
+                String measurement = scanner.nextLine();
+
+                recipe.addIngredient(ingredient);
+                recipe.addAmount(amount);
+                recipe.addMeasurement(measurement);
+
+                // Optional: add to global ingredient list
+                if(!ingredients.contains(ingredient)){
+                    ingredients.add(ingredient);
+                }
+            }
+        }
+
+        // Add Tags
+        choice = "y";
+
+        while(choice.equalsIgnoreCase("y")){
+            System.out.println("Would you like to add a tag? (y/n)");
+            choice = scanner.nextLine();
+
+            if(choice.equalsIgnoreCase("y")){
+                System.out.println("Enter tag");
+                String tag = scanner.nextLine();
+
+                recipe.addTag(tag);
+
+                // Optional: add to global tag list
+                if(!tags.contains(tag)){
+                    tags.add(tag);
+                }
+            }
+        }
+
         recipeBook.add(recipe);
+
         System.out.println("Recipe has been added to the Recipe Book");
-    }
+    } 
     //Create Ingredient directly in RecipeBookWeb
     public void createIngredient(){
         System.out.println("Please Create the ingredient");
@@ -82,36 +136,18 @@ public class RecipeBookWeb{
     }
     //Print all existing Recipe and their details
     public void printAllRecipeWAttribute(){
-        for(Recipe recipe: recipeBook){
+        for(Recipe recipe : recipeBook){
             System.out.println(recipe.getRecipeAttribute());
+
+            System.out.println("\nReviews:");
+
+            for(User user : recipe.getUsers()){
+                System.out.println(user.getUserAttribute());
+                System.out.println("-------------------");
+            }
+
             System.out.println("----------------------------");
         }
-    }
-    //Print all Comment from a Recipe Title
-    public void printAllCommentFromRecipe(){
-        System.out.println("Please enter an existing Recipe Title");
-
-        String title = scanner.nextLine();
-
-        Recipe foundRecipe = null;
-
-        for(Recipe recipe : recipeBook) {
-            if(recipe.getTitle().equals(title)) {
-                foundRecipe = recipe;
-                break;
-            }
-        }
-
-        if(foundRecipe == null) {
-            System.out.println("Recipe not found");
-            return;
-        }
-
-        for(User user : foundRecipe.getUsers()){
-            System.out.println(user.getUserAttribute());
-            System.out.println("-------------------");
-        }
-
     }
     // Bring existing Ingredient in Recipe
     public void addIngredientInRecipe() {
@@ -252,24 +288,252 @@ public class RecipeBookWeb{
     //Print a Existing Recipe and Modify their Serving
     public void modifyServingRecipePreview(){
         System.out.println("Please enter an existing Recipe Title");
-
         String title = scanner.nextLine();
 
         Recipe foundRecipe = null;
 
-        for(Recipe recipe : recipeBook) {
-            if(recipe.getTitle().equals(title)) {
+        for(Recipe recipe : recipeBook){
+            if(recipe.getTitle().equals(title)){
                 foundRecipe = recipe;
                 break;
             }
         }
 
-        if(foundRecipe == null) {
+        if(foundRecipe == null){
             System.out.println("Recipe not found");
             return;
         }
-        String x = foundRecipe.getRecipeAttributeModified();
-        System.out.println(x); 
+
+        System.out.println("What is the amount of servings you're looking for?");
+        double newServing = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.println(
+            foundRecipe.getRecipeAttributeModified(newServing)
+        );
+    }
+    //Create Tag or Ingredient :3
+    public void createIngredientOrTag(){
+        System.out.println("1. Create Ingredient");
+        System.out.println("2. Create Tag");
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        switch(choice){
+            case 1:
+                createIngredient();
+                break;
+
+            case 2:
+                createTag();
+                break;
+
+            default:
+                System.out.println("Invalid choice");
+                break;
+        }
+    }
+    //Modified Existing Recipe //VuV// OVERRIDE TIME! 
+    public void overrideRecipe(){
+        System.out.println("Please enter an existing Recipe Title");
+        String title = scanner.nextLine();
+
+        Recipe foundRecipe = null;
+
+        for(Recipe recipe : recipeBook){
+            if(recipe.getTitle().equals(title)){
+                foundRecipe = recipe;
+                break;
+            }
+        }
+
+        if(foundRecipe == null){
+            System.out.println("Recipe not found");
+            return;
+        }
+
+        int choice = -1;
+
+        while(choice != 0){
+            System.out.println();
+            System.out.println("1. Override Title");
+            System.out.println("2. Override Detail");
+            System.out.println("3. Override Serving");
+            System.out.println("4. Add Ingredient Entry");
+            System.out.println("5. Add Tag");
+            System.out.println("6. Remove Ingredient Entry");
+            System.out.println("7. Remove Tag");
+            System.out.println("0. Return");
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch(choice){
+
+                case 1:
+                    System.out.println("Enter New Title");
+                    foundRecipe.setTitle(scanner.nextLine());
+                    System.out.println("Title Updated");
+                    break;
+
+                case 2:
+                    System.out.println("Enter New Detail");
+                    foundRecipe.setDetail(scanner.nextLine());
+                    System.out.println("Detail Updated");
+                    break;
+
+                case 3:
+                    System.out.println("Enter New Serving");
+                    foundRecipe.setServings(scanner.nextInt());
+                    scanner.nextLine();
+                    System.out.println("Serving Updated");
+                    break;
+
+                case 4:
+                    System.out.println("Enter Ingredient");
+                    String ingredient = scanner.nextLine();
+
+                    System.out.println("Enter Amount");
+                    double amount = scanner.nextDouble();
+                    scanner.nextLine();
+
+                    System.out.println("Enter Measurement or press Enter to ignore");
+                    String measurement = scanner.nextLine();
+
+                    foundRecipe.addIngredient(ingredient);
+                    foundRecipe.addAmount(amount);
+                    foundRecipe.addMeasurement(measurement);
+
+                    if(!ingredients.contains(ingredient)){
+                        ingredients.add(ingredient);
+                    }
+
+                    System.out.println("Ingredient Entry Added");
+                    break;
+
+                case 5:
+                    System.out.println("Enter Tag");
+                    String tag = scanner.nextLine();
+
+                    foundRecipe.addTag(tag);
+
+                    if(!tags.contains(tag)){
+                        tags.add(tag);
+                    }
+
+                    System.out.println("Tag Added");
+                    break;
+
+                case 6:
+
+                    for(int i = 0;
+                    i < foundRecipe.getIngredients().size();
+                    i++){
+
+                        System.out.println(
+                            (i + 1) + ". "
+                            + foundRecipe.getIngredients().get(i)
+                        );
+                    }
+
+                    System.out.println(
+                        "Select Ingredient Number To Remove"
+                    );
+
+                    int index = scanner.nextInt() - 1;
+                    scanner.nextLine();
+
+                    if(index >= 0 &&
+                    index < foundRecipe.getIngredients().size()){
+
+                        foundRecipe.getIngredients().remove(index);
+                        foundRecipe.getAmounts().remove(index);
+                        foundRecipe.getMeasurements().remove(index);
+
+                        System.out.println(
+                            "Ingredient Entry Removed"
+                        );
+                    }
+                    else{
+                        System.out.println(
+                            "Invalid Selection"
+                        );
+                    }
+
+                    break;
+
+                case 7:
+
+                    for(String existingTag :
+                    foundRecipe.getTags()){
+
+                        System.out.println(existingTag);
+                    }
+
+                    System.out.println(
+                        "Enter Tag To Remove"
+                    );
+
+                    String tagToRemove =
+                        scanner.nextLine();
+
+                    if(foundRecipe.getTags()
+                    .remove(tagToRemove)){
+
+                        System.out.println(
+                            "Tag Removed"
+                        );
+                    }
+                    else{
+                        System.out.println(
+                            "Tag Not Found"
+                        );
+                    }
+
+                    break;
+
+                case 0:
+                    System.out.println("Returning...");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice");
+            }
+        }
+    }
+    //Delete Recipe By Elymm
+    public void deleteRecipe(){
+        System.out.println("Please enter an existing Recipe Title");
+        String title = scanner.nextLine();
+
+        Recipe foundRecipe = null;
+
+        for(Recipe recipe : recipeBook){
+            if(recipe.getTitle().equals(title)){
+                foundRecipe = recipe;
+                break;
+            }
+        }
+
+        if(foundRecipe == null){
+            System.out.println("Recipe not found");
+            return;
+        }
+
+        System.out.println("Delete " +
+            foundRecipe.getTitle() +
+            "? (y/n)");
+
+        String confirm = scanner.nextLine();
+
+        if(confirm.equalsIgnoreCase("y")){
+            recipeBook.remove(foundRecipe);
+            System.out.println("Recipe deleted successfully");
+        }
+        else{
+            System.out.println("Deletion cancelled");
+        }
     }
     //How to Play once the System Launch
     public void howToPlayAndWelcome(){

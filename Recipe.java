@@ -90,42 +90,55 @@ public class Recipe extends RecipeBookWeb{
         return ingredientList;
     }
     //A Recipe Ingredient detail like Amount, Ingredient and Modify Measurement (Measurement if it is empty change space)
-    public String modGetIngredientList(){
-        System.out.println("What is the amount of serving you're looking for");
-        double changeServingTemp = scanner.nextDouble();
+    public String modGetIngredientList(double newServing){
         String ingredientList = "";
 
         for(int i = 0; i < ingredients.size(); i++){
+            double modifiedAmount =
+                amounts.get(i) * newServing / servings;
 
             if(measurements.get(i).equals("")){
-                ingredientList += amounts.get(i)*changeServingTemp/servings + " "
+                ingredientList += modifiedAmount + " "
                 + ingredients.get(i)
                 + "\n";
             }
             else{
-                ingredientList += amounts.get(i)*changeServingTemp/servings + " "
+                ingredientList += modifiedAmount + " "
                 + measurements.get(i) + " "
                 + ingredients.get(i)
                 + "\n";
             }
         }
 
-        return ingredientList;   
-        
-    
-    } 
+        return ingredientList;
+    }
     //Modify Serving Recipe Temporary and show Recipe detail
-    public String getRecipeAttributeModified(){
-        
+    public String getRecipeAttributeModified(double newServing){
         return "Title: " + title +
         "\nAverage Rating: " + getAverageRating() +
         "\nTags: " + tags +
-        "\nServings: " + servings +
-        "\nIngredient:\n" + modGetIngredientList() +
+        "\nServings: " + newServing +
+        "\nIngredient:\n" + modGetIngredientList(newServing) +
         "\nDetail: " + detail;
-    
-    
-    
-    
+    }
+
+    public void setServings(int servings){
+        this.servings = servings;
+    }
+
+    public void setTitle(String title){
+        this.title = title;
+    }
+
+    public void setDetail(String detail){
+        this.detail = detail;
+    }
+
+    public ArrayList<Double> getAmounts(){
+        return amounts;
+    }
+
+    public ArrayList<String> getMeasurements(){
+        return measurements;
     }
 }
