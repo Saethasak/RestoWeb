@@ -299,7 +299,7 @@ public class RecipeBookWeb{
             System.out.println("Recipe not found");
             return;
         }
-        System.out.println("Please Enter your User Name UvU");
+        System.out.println("Please Enter your name");
         String userName = scanner.nextLine();
         System.out.println("Please Enter your Rating between 0 and 5");
         int rating = scanner.nextInt();
@@ -308,7 +308,7 @@ public class RecipeBookWeb{
             return;
         }
         scanner.nextLine();
-        System.out.println("Please Enter your Commentary UvU");
+        System.out.println("Please Enter your Commentary");
         String commentary = scanner.nextLine();
 
         User user = new User(userName, rating, commentary);
@@ -316,7 +316,9 @@ public class RecipeBookWeb{
         System.out.println("User's Comment added sucessfully");
     }
     //Search a Recipe by its Tag, Serving and/or Ingredient
-    public void searchRecipe(){}
+    public void searchRecipe()
+    {
+    }
     //Print a Existing Recipe and Modify their Serving
     public void modifyServingRecipePreview(){
         System.out.println("Please enter an existing Recipe Title");

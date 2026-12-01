@@ -68,7 +68,7 @@ public class Interface
                     break;
                 
                 default:
-                    System.out.println("Invalid choice.");
+                    System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
                     break; 
             }
         }
