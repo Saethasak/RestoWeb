@@ -321,7 +321,7 @@ public class RecipeBookWeb{
     {
         int choice = -1;
         scanner = new Scanner(System.in);
-        
+
         while(choice != 0){
             System.out.println();
             System.out.println("Welcome to the search bar");
@@ -329,31 +329,31 @@ public class RecipeBookWeb{
             System.out.println("1. Find a recipe");
             System.out.println("2. Search review of a recipe");
             System.out.println("3. Exit");
-            
+
             choice = scanner.nextInt();
             scanner.nextLine();
-            
+
             switch(choice){
                 case 1:
                     findRecipe();
                     break;
-                
+
                 case 2:
                     findComment();
                     break;
-                    
+
                 case 3:
                     System.out.println("Goodbye");
                     break;
-                    
+
                 default:
                     System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
                     break;
             }
-            
+
         }
     }
-    
+
     //Print a Existing Recipe and Modify their Serving
     public void modifyServingRecipePreview(){
         System.out.println("Please enter an existing Recipe Title");
@@ -404,7 +404,7 @@ public class RecipeBookWeb{
                 System.out.println("Invalid Choice");
         }
     }
-    
+
     //Modified Existing Recipe //VuV// OVERRIDE TIME! 
     public void overrideRecipe(){
         System.out.println("Please enter an existing Recipe Title");
@@ -574,13 +574,29 @@ public class RecipeBookWeb{
         }
     }
     //The actual search Recipe by filter tags, ingredient, servings
-    
+    public void searchRecipeAdvance(){
+        
+
+        System.out.println("Please enter a filter ingredient or press enter to skip");
+        String filterIngredient = scanner.nextLine();
+
+        System.out.println("Please enter a filter tag or press enter to skip");
+        String filterTag = scanner.nextLine();
+
+        boolean foundIngredient = (filterIngredient.isEmpty() ||
+                                 getIngredients().contains(filterIngredient));
+
+        boolean foundTag =  filterTag.isEmpty() ||
+                            getTags().contains(filterTag);
+            
+        
+    }
     //The searchrecipe Interface UwU
     public void searchRecipeInterface()
     {
         int choice = -1;
         scanner = new Scanner(System.in);
-        
+
         while(choice != 0){
             System.out.println();
             System.out.println("Welcome to the search bar");
@@ -588,37 +604,37 @@ public class RecipeBookWeb{
             System.out.println("1. Find a recipe");
             System.out.println("2. Search review of a recipe");
             System.out.println("3. Exit");
-            
+
             choice = scanner.nextInt();
             scanner.nextLine();
-            
+
             switch(choice){
                 case 1:
                     findRecipe(); //Wrong
                     break;
-                
+
                 case 2:
                     findComment();
                     break;
-                    
+
                 case 3:
                     System.out.println("Goodbye");
                     break;
-                    
+
                 default:
                     System.out.println("Invalid choice, please try again and use the numbers displayed above.");
                     break;
             }
-            
+
         }
     }
     //Used to find a recipe for the search bar.
     public void findRecipe(){
         System.out.println("Please enter an existing recipe title");
         String title = scanner.nextLine();
-        
+
         Recipe foundRecipe = null;
-        
+
         for(Recipe recipe : recipeBook){
             System.out.println(recipe.getRecipeAttribute());
 
@@ -628,32 +644,32 @@ public class RecipeBookWeb{
                 return;
             }
         }
-        
+
     }
     //Used to find a comment for the search bar.
     public void findComment(){
         System.out.println("Please enter an existing recipe title");
         String title = scanner.nextLine();
-        
+
         Recipe foundRecipe = null;
-        
+
         for(Recipe recipe : recipeBook){
             if(recipe.getTitle().equals(title)){
                 foundRecipe = recipe;
                 break;
             }
-            
+
             for(User user : recipe.getUsers()){
                 System.out.println(user.getUserAttribute());
                 System.out.println("-------------------");
             }
-            
+
             if(foundRecipe == null){
                 System.out.println("Recipe not found");
                 return;
             }   
         }
-        
+
     }
     //Delete Recipe By Elyms NTE >,<
     public void deleteRecipe(){

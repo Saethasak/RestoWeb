@@ -2,7 +2,7 @@
 /**
  * public void searchRecipeAdvance(){
         boolean foundIngredient = false;
-        boolean foundTags = false;
+        boolean foundTag = false;
         
         
         System.out.println("Please enter a filter ingredient or press enter to skip");
@@ -10,14 +10,16 @@
         if(filterIngredient.contains(recipeBook.getTags())|| filterIngredient == ""){
             foundIngredient = true;
         }
-        System.out.println("Please enter a filter tags or press enter to skip");
-        String filterTags = scanner.nextLine();
+        System.out.println("Please enter a filter tag or press enter to skip");
+        String filterTag = scanner.nextLine();
         if(filterTags.contains(getIngredients())|| filterTags == ""){
             foundIngredient = true;
         }
         
         for(Recipe recipe: recipeBook){
-            
+            if(foundRecipe&&foundIngredient&&foundTag){
+                printAllRecipeWAttribute();
+            }
         
         }
     }
