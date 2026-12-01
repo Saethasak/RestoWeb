@@ -1,5 +1,9 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Random;
+import java.util.Iterator;
 public class RecipeBookWeb{
     private String title;
     private String detail;
@@ -10,7 +14,13 @@ public class RecipeBookWeb{
 
     private ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
-
+    
+    private static Scanner reader;
+    private static HashMap<String, String> responseMap;
+    private static ArrayList<String> defaultResponses;
+    private static Random randomGenerator;
+    private static ArrayList<String> exitResponses;
+    
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
     public RecipeBookWeb(){
         scanner = new Scanner(System.in);
@@ -20,6 +30,10 @@ public class RecipeBookWeb{
         ingredients = new ArrayList();
         tags = new ArrayList();
         howToPlayAndWelcome();
+        responseMap = new HashMap<>();
+        defaultResponses = new ArrayList<>();
+        randomGenerator = new Random();
+        exitResponses = new ArrayList<>();
     }
     // Getter Title
     public String getTitle(){
@@ -718,5 +732,74 @@ public class RecipeBookWeb{
         }
     }
     //Just Extra
-    public void IWANTSUPPORTFROMNENE(){}
+    public void IWANTSUPPORTFROMNENE(){
+        boolean finished = false;
+        Welcome();
+        while(!finished){
+            HashSet<String> input = getInput();
+            if(input.contains("goodbye")){
+                finished = true;
+            }
+            else {
+                String response = generateResponse(input);
+                System.out.println(response);
+            }
+        }
+        Goodbye();
+    }
+    private static void Welcome(){
+        System.out.println("Welcome to our support system, Nene!");
+        System.out.println(" ");
+        System.out.println("Please tell us what issue you are experiencing.");
+        System.out.println("If you wish to exit, type goodbye");
+    }
+    private static String Goodbye(){
+        return pickExitResponses();
+    }
+    private static void fillExitResponses(){
+        exitResponses.add("Thank you for using our support system. Goodbye!");
+        exitResponses.add("Feel free to use our support system anytime. Goodbye.");
+        exitResponses.add("If you ever have issues, feel free to contact Nene again. Bye!");
+    }
+    private static HashSet<String> getInput(){
+        String inputLine = reader.nextLine().trim().toLowerCase();
+        Scanner splitter = new Scanner(inputLine);
+        HashSet<String> words = new HashSet<>();
+        while(splitter.hasNext()){
+            words.add(splitter.next());
+        }
+        return words;
+    }
+    private static String generateResponse(HashSet<String> words){
+        for (String word : words){
+            String response = responseMap.get(word);
+            if(response != null){
+                return response;
+            }
+        }
+        return pickDefaultResponse();
+    }
+    private static void fillResponseMap(){
+        responseMap.put("crash","The crash may have been a problem on your side. Try refreshing the page.");
+        responseMap.put("slow","It may be due to your hardware. Make sure to close background apps that may be the cause of the program running slowly.");
+        responseMap.put("bug","We are actively trying to solve any potential bugs. Thank you for lettign us know.");
+        responseMap.put("crashes","The crashes may have been a problem on your side. Try refreshing the page. If crashes continue, close the website and reopen it.");
+        responseMap.put("start","There are instructions on how to use this website in the README. Please read it if you are having trouble with entering the website.");
+        responseMap.put("use","Using the website should be fairly easy. Input the number of the function you'd like to use and follow the instruction(s).");
+    }
+    private static void fillDefaultResponses(){
+        defaultResponses.add("We've never heard of that problem, we will look into it.");
+        defaultResponses.add("Unfortunately, we're unsure on how to solve this problem. We are working on it.");
+        defaultResponses.add("Our system was unaware of this issue. We will take it into consideration for future updates.");
+        defaultResponses.add("I'm unsure on how to help you. We will try to fix the problem you are having.");
+        defaultResponses.add("Currently, I cannot help you with that. If you have any other issues, feel free to ask us a question.");
+    }
+    private static String pickDefaultResponse(){
+        int index = randomGenerator.nextInt(defaultResponses.size());
+        return defaultResponses.get(index);
+    }
+    private static String pickExitResponses(){
+        int index = randomGenerator.nextInt(exitResponses.size());
+        return exitResponses.get(index);
+    }
 }
