@@ -299,6 +299,7 @@ public class RecipeBookWeb{
             System.out.println("Recipe not found");
             return;
         }
+        //PlaceHolder for Premium User
         System.out.println("Please Enter your name");
         String userName = scanner.nextLine();
         System.out.println("Please Enter your Rating between 0 and 5");
@@ -316,7 +317,43 @@ public class RecipeBookWeb{
         System.out.println("User's Comment added sucessfully");
     }
     //Search a Recipe by its Tag, Serving and/or Ingredient
-    
+    private void searchRecipeInterface()
+    {
+        int choice = -1;
+        scanner = new Scanner(System.in);
+        
+        while(choice != 0){
+            System.out.println();
+            System.out.println("Welcome to the search bar");
+            System.out.println("Please enter the name of the recipe you wish to search");
+            System.out.println("1. Find a recipe");
+            System.out.println("2. Search review of a recipe");
+            System.out.println("3. Exit");
+            
+            choice = scanner.nextInt();
+            scanner.nextLine();
+            
+            switch(choice){
+                case 1:
+                    book.findRecipe();
+                    break;
+                
+                case 2:
+                    book.findComment();
+                    break;
+                    
+                case 3:
+                    System.out.println("Goodbye");
+                    run();
+                    break;
+                    
+                default:
+                    System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
+                    break;
+            }
+            
+        }
+    }
     
     //Print a Existing Recipe and Modify their Serving
     public void modifyServingRecipePreview(){
