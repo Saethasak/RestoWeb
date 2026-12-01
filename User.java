@@ -8,9 +8,9 @@
  */
 public class User
 {
-    private String userName;
-    private String commentary;
-    private int rating;
+    protected String userName;
+    protected String commentary;
+    protected int rating;
     
     //User Initiate with Their Username, rating and their comment
     public User(String userName, int rating, String commentary){
