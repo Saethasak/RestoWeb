@@ -10,7 +10,7 @@ public class Interface
         
     }
     
-    public static void main(String[] args){
+    private static void main(String[] args){
         Interface app = new Interface();
         app.run();
     }
@@ -28,7 +28,7 @@ public class Interface
             
             switch(choice){
                 case 1:
-                    book.searchRecipe();
+                    searchRecipe();
                     break;
                 
                 case 2:
@@ -74,7 +74,7 @@ public class Interface
         }
     }
     
-    public void printBook(){
+    private void printBook(){
         System.out.println();
         System.out.println("Recipe Book Interface");
         System.out.println("1. Search bar");
@@ -87,5 +87,43 @@ public class Interface
         System.out.println("8. Add a review");
         System.out.println("9. Support");
         System.out.println("0. Close the book");
+    }
+    
+    private void searchRecipe()
+    {
+        int choice = -1;
+        scanner = new Scanner(System.in);
+        
+        while(choice != 0){
+            System.out.println();
+            System.out.println("Welcome to the search bar");
+            System.out.println("Please enter the name of the recipe you wish to search");
+            System.out.println("1. Find a recipe");
+            System.out.println("2. Search review of a recipe");
+            System.out.println("3. Exit");
+            
+            choice = scanner.nextInt();
+            scanner.nextLine();
+            
+            switch(choice){
+                case 1:
+                    book.findRecipe();
+                    break;
+                
+                case 2:
+                    book.findComment();
+                    break;
+                    
+                case 3:
+                    System.out.println("Goodbye");
+                    run();
+                    break;
+                    
+                default:
+                    System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
+                    break;
+            }
+            
+        }
     }
 }
