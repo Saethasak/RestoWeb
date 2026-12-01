@@ -28,7 +28,9 @@ public class Interface
             
             switch(choice){
                 case 1:
-                    searchRecipeInterface();
+
+                    book.searchRecipeInterface();
+
                     break;
                 
                 case 2:
@@ -88,6 +90,5 @@ public class Interface
         System.out.println("9. Support");
         System.out.println("0. Close the book");
     }
-    
-    
+
 }
