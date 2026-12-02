@@ -14,13 +14,13 @@ public class RecipeBookWeb{
 
     private ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
-    
+
     private static Scanner reader;
     private static HashMap<String, String> responseMap;
     private static ArrayList<String> defaultResponses;
     private static Random randomGenerator;
     private static ArrayList<String> exitResponses;
-    
+
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
     public RecipeBookWeb(){
         scanner = new Scanner(System.in);
@@ -589,7 +589,6 @@ public class RecipeBookWeb{
     }
     //The actual search Recipe by filter tags, ingredient, servings
     public void searchRecipeAdvance(){
-        
 
         System.out.println("Please enter a filter ingredient or press enter to skip");
         String filterIngredient = scanner.nextLine();
@@ -598,12 +597,28 @@ public class RecipeBookWeb{
         String filterTag = scanner.nextLine();
 
         boolean foundIngredient = (filterIngredient.isEmpty() ||
-                                 getIngredients().contains(filterIngredient));
+                getIngredients().contains(filterIngredient));
 
         boolean foundTag =  filterTag.isEmpty() ||
-                            getTags().contains(filterTag);
-            
-        
+            getTags().contains(filterTag);
+
+        for(Recipe recipe: recipeBook){
+            if(foundIngredient && foundTag){
+                System.out.println(recipe.getRecipeAttribute());
+
+                System.out.println("\nReviews:");
+
+                for(User user : recipe.getUsers()){
+                    System.out.println(user.getUserAttribute());
+                    System.out.println("-------------------");
+                }
+
+                System.out.println("----------------------------");
+
+            }
+
+        }                    
+
     }
     //The searchrecipe Interface UwU
     public void searchRecipeInterface()
@@ -624,7 +639,7 @@ public class RecipeBookWeb{
 
             switch(choice){
                 case 1:
-                    findRecipe(); //Wrong
+                    searchRecipeAdvance();
                     break;
 
                 case 2:
@@ -747,20 +762,24 @@ public class RecipeBookWeb{
         }
         Goodbye();
     }
+
     private static void Welcome(){
         System.out.println("Welcome to our support system, Nene!");
         System.out.println(" ");
         System.out.println("Please tell us what issue you are experiencing.");
         System.out.println("If you wish to exit, type goodbye");
     }
+
     private static String Goodbye(){
         return pickExitResponses();
     }
+
     private static void fillExitResponses(){
         exitResponses.add("Thank you for using our support system. Goodbye!");
         exitResponses.add("Feel free to use our support system anytime. Goodbye.");
         exitResponses.add("If you ever have issues, feel free to contact Nene again. Bye!");
     }
+
     private static HashSet<String> getInput(){
         String inputLine = reader.nextLine().trim().toLowerCase();
         Scanner splitter = new Scanner(inputLine);
@@ -770,6 +789,7 @@ public class RecipeBookWeb{
         }
         return words;
     }
+
     private static String generateResponse(HashSet<String> words){
         for (String word : words){
             String response = responseMap.get(word);
@@ -779,6 +799,7 @@ public class RecipeBookWeb{
         }
         return pickDefaultResponse();
     }
+
     private static void fillResponseMap(){
         responseMap.put("crash","The crash may have been a problem on your side. Try refreshing the page.");
         responseMap.put("slow","It may be due to your hardware. Make sure to close background apps that may be the cause of the program running slowly.");
@@ -787,6 +808,7 @@ public class RecipeBookWeb{
         responseMap.put("start","There are instructions on how to use this website in the README. Please read it if you are having trouble with entering the website.");
         responseMap.put("use","Using the website should be fairly easy. Input the number of the function you'd like to use and follow the instruction(s).");
     }
+
     private static void fillDefaultResponses(){
         defaultResponses.add("We've never heard of that problem, we will look into it.");
         defaultResponses.add("Unfortunately, we're unsure on how to solve this problem. We are working on it.");
@@ -794,10 +816,12 @@ public class RecipeBookWeb{
         defaultResponses.add("I'm unsure on how to help you. We will try to fix the problem you are having.");
         defaultResponses.add("Currently, I cannot help you with that. If you have any other issues, feel free to ask us a question.");
     }
+
     private static String pickDefaultResponse(){
         int index = randomGenerator.nextInt(defaultResponses.size());
         return defaultResponses.get(index);
     }
+
     private static String pickExitResponses(){
         int index = randomGenerator.nextInt(exitResponses.size());
         return exitResponses.get(index);
