@@ -16,6 +16,8 @@ public class Recipe {
         this.title = title;
         this.detail = detail;
         this.servings = servings;
+        ingredients = new ArrayList();
+        tags = new ArrayList();
         users = new ArrayList();
         amounts = new ArrayList();
         measurements = new ArrayList();
