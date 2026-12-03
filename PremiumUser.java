@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+
 /**
  * Write a description of class PremiumUser here.
  *
@@ -7,20 +7,21 @@ import java.util.ArrayList;
  */
 public class PremiumUser extends User
 {
-    private ArrayList<String>premiumTags;
-    public PremiumUser(String userName, int rating, String commentary){
+    private String premiumBanner;
+    public PremiumUser(String userName, int rating, String commentary, String premiumBanner){
         super(userName, rating, commentary);
-        premiumTags = new ArrayList<>();
-    }
-    
-    public ArrayList<String> getPremiumtags(){
-        return premiumTags;
+        this.premiumBanner = premiumBanner;
+        
     }
     
     @Override
     public String getUserAttribute(){
         return "(VIP) User: " + userName +
+        premiumBanner + "\n" +
         "\nRating: " + rating +"/5" +
         "\nCommentary: " + commentary;
+    }
+    public String getPremiumBanner(){
+        return premiumBanner;    
     }
 }

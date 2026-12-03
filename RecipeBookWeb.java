@@ -330,13 +330,87 @@ public class RecipeBookWeb{
         foundRecipe.addUser(user);
         System.out.println("User's Comment added sucessfully");
     }
+
+    public void addPremiumUserInRecipe(){
+        System.out.println("Please enter an existing Recipe Title");
+        String title = scanner.nextLine();
+
+        Recipe foundRecipe = null;
+
+        for(Recipe recipe : recipeBook) {
+            if(recipe.getTitle().equals(title)) {
+                foundRecipe = recipe;
+                break;
+            }
+        }
+
+        if(foundRecipe == null) {
+            System.out.println("Recipe not found");
+            return;
+        }
+        //PlaceHolder for Premium User
+        System.out.println("Please Enter your name");
+        String userName = scanner.nextLine();
+        System.out.println("Please Enter your Rating between 0 and 5");
+        int rating = scanner.nextInt();
+        if(rating < 0 || rating > 5){
+            System.out.println("Invalid Rating Score 0,0");
+            return;
+        }
+        scanner.nextLine();
+        System.out.println("Please Enter your Commentary");
+        String commentary = scanner.nextLine();
+
+        System.out.println("Please Enter your Premium Banner B3");
+        String premiumBanner = scanner.nextLine();
+
+        PremiumUser user = new PremiumUser(userName, rating, commentary, premiumBanner);
+        foundRecipe.addUser(user);
+        System.out.println("Premium User's Comment added sucessfully");
+
+    
+    }
+
+    public void addUserInterface(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
+
+        while(choice !=3){
+            System.out.println("Welcome to the Creation User Message");
+            System.out.println("Please enter the nae of the user you wish to create");
+            System.out.println("1. Create Normal User");
+            System.out.println("2. Create Premium User");
+            System.out.println("3. Exit");
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+            switch(choice){
+                case 1:
+                    addUserCommentInRecipe();
+                    break;
+                case 2:
+                    addPremiumUserInRecipe();
+                    break;
+                case 3:
+                    System.out.println("Goodbye");
+                    break;
+                default:
+                    System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
+                    break;
+
+            
+            
+            }
+        
+        }
+    }
     //Search a Recipe by its Tag, Serving and/or Ingredient
     private void searchRecipe()
     {
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 0){
+        while(choice != 3){
             System.out.println();
             System.out.println("Welcome to the search bar");
             System.out.println("Please enter the name of the recipe you wish to search");
@@ -626,7 +700,7 @@ public class RecipeBookWeb{
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 0){
+        while(choice != 3){
             System.out.println();
             System.out.println("Welcome to the search bar");
             System.out.println("Please enter the name of the recipe you wish to search");

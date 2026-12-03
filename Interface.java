@@ -58,7 +58,7 @@ public class Interface
                     break;
                 
                 case 8:
-                    book.addUserCommentInRecipe();
+                    book.addUserInterface();
                     break;
                 
                 case 9:
