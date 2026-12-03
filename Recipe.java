@@ -148,12 +148,18 @@ public class Recipe {
     public ArrayList<String> getMeasurements(){
         return measurements;
     }
-    
+
     public ArrayList<String> getTags(){
         return tags;
     }
-    
+
     public ArrayList<String> getIngredients(){
         return ingredients;
+    }
+
+    @Override
+    public String toString()
+    {
+        return getRecipeAttribute();
     }
 }

@@ -62,7 +62,7 @@ public class Interface
                     break;
                 
                 case 9:
-                    book.IWANTSUPPORTFROMNENE();
+                    book.neneInterface();
                     break;
                     
                 case 0:

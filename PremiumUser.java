@@ -24,4 +24,5 @@ public class PremiumUser extends User
     public String getPremiumBanner(){
         return premiumBanner;    
     }
+    
 }

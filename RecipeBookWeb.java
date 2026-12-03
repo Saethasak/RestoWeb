@@ -368,7 +368,6 @@ public class RecipeBookWeb{
         foundRecipe.addUser(user);
         System.out.println("Premium User's Comment added sucessfully");
 
-    
     }
 
     public void addUserInterface(){
@@ -398,10 +397,7 @@ public class RecipeBookWeb{
                     System.out.println("Invalid choice, plus try again and use the numbers displayed above.");
                     break;
 
-            
-            
             }
-        
         }
     }
     //Search a Recipe by its Tag, Serving and/or Ingredient
@@ -821,6 +817,323 @@ public class RecipeBookWeb{
         }
     }
     //Just Extra
+
+    public void neneInterface(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
+
+        while(choice != 8){
+            System.out.println();
+            Welcome();
+            System.out.println("1: Ughh I got a Issue!");
+            System.out.println("2: Bluh Blah Blah Blaaaah!");
+            System.out.println("3: Fetch me the Memory Adress of my Recipe and give me an Example!");
+            System.out.println("4: Ding Dong Ding Dong Gamble Time!");
+            System.out.println("5: CAT THERAPY");
+            System.out.println("6: I have a Gift for u");
+            System.out.println("7: Let's Play Rock Paper Scissor");
+            System.out.println("8:  Bye Nene");
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch(choice){
+                case 1:
+                    neneBug();
+                    break;
+
+                case 2:
+                    randomBlahBlah();
+                    break;
+
+                case 3:
+                    fetchMemoryAdress();
+                    break;
+                case 4:
+                    dingDongDingDongGambleTime();
+                    break;    
+                case 5:
+                    System.out.println("Goodbye");
+                    break;
+                case 6:
+                    System.out.println("Goodbye");
+                    break; 
+                case 7:
+                    rockPaperScissor();
+                    break; 
+                case 8:
+                    System.out.println("Byeeeee");
+                    break; 
+                default:
+                    System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
+                    break;
+            }
+
+        }
+
+    }
+
+    public void neneBug(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
+
+        while(choice != 6){
+            System.out.println();
+            System.out.println("Wait, an Issue!? How can I help you?");
+            System.out.println("1: Ughh I add a Recipe but when I search the Web can't find the Recipe");
+            System.out.println("2: Can you print me the Start that has how to play, I can't find the Interface to show it?");
+            System.out.println("3: The web has a Bug");
+            System.out.println("4: The web is Glitching!");
+            System.out.println("5: EVERYTHING!");
+            System.out.println("6:  Bye Nene");
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch(choice){
+                case 1:
+                    System.out.println("My my~ you know the website is case sensitive, right?");
+                    break;
+
+                case 2:
+                    System.out.println(" Heh Sure do! \n \n Welcome Internet Traveler :3 \n\n Author: Tyron, Thomas and Vicky\n Date: November 24, 2026 \n Desc: This virtual recipe book will allow you to discover new delicacies to discover and enjoy!");
+                    break;
+
+                case 3:
+                    System.out.println("We are actively trying to solve any potential bugs. Thank you for lettign us know");
+                    break;
+                case 4:
+                    System.out.println("Try refreshing the page. If crashes continue, close the website and reopen it.");
+                    break;    
+                case 5:
+                    System.out.println("eh EVERYTHING!? Be more specific so I can help you from your understanding");
+                    break;
+                case 6:
+                    System.out.println("Goodbye");
+                    break;  
+                default:
+                    System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
+                    break;
+            }
+
+        }
+
+    }
+
+    public void randomBlahBlah()
+    {
+        int random = (int)(Math.random() * 5);
+
+        switch(random)
+        {
+            case 0:
+                System.out.println("We've never heard of that problem, we will look into it.");
+                break;
+
+            case 1:
+                System.out.println("Unfortunately, we're unsure on how to solve this problem. We are working on it.");
+                break;
+
+            case 2:
+                System.out.println("Our system was unaware of this issue. We will take it into consideration for future updates.");
+                break;
+
+            case 3:
+                System.out.println("I'm unsure on how to help you. We will try to fix the problem you are having.");
+                break;
+
+            case 4:
+                System.out.println("Currently, I cannot help you with that. If you have any other issues, feel free to ask us a question.");
+                break;
+        }
+    }
+
+    public void fetchMemoryAdress(){
+        System.out.println("Nya~ ha~ ha~ Please enter an existing Recipe Title and let me access the Memory Adress");
+        String title = scanner.nextLine();
+
+        Recipe foundRecipe = null;
+
+        for(Recipe recipe : recipeBook) {
+            if(recipe.getTitle().equals(title)) {
+                foundRecipe = recipe;
+                break;
+            }
+        }
+
+        if(foundRecipe == null) {
+            System.out.println("Recipe not found");
+            return;
+        }
+
+        System.out.println(
+            "Would you like to see the mysterious object reference? (y/n)"
+        );
+
+        String answer = scanner.nextLine();
+
+        if(answer.equalsIgnoreCase("y"))
+        {
+            System.out.println(
+                foundRecipe.getClass().getName()
+                + "@"
+                + Integer.toHexString(
+                    System.identityHashCode(foundRecipe)
+                )
+            );
+        }
+        else
+        {
+            System.out.println(foundRecipe);
+        }
+    }
+
+    public void dingDongDingDongGambleTime()
+    {
+        int commonCount = 0;
+        int rareCount = 0;
+        int legendaryCount = 0;
+        int secretCount = 0;
+        int ultimateCount = 0;
+        String[] common = {
+                "Live Nene",
+                "Tyrannical Tyron",
+                "Thomas Lightbringer",
+                "Vii Vision",
+                "DracoSalyer",
+                "Lost Ingredient",
+                "Kitchen Ghost",
+                "Intern Cook"
+            };
+
+        String[] rare = {
+                "e",
+                "e",
+                "e",
+                "BlueJ Wizard",
+                "Ramen Master"
+            };
+
+        String[] legendary = {
+                "Chef Nene",
+                "Debug Dragon",
+                "Recipe King",
+                "Golden Cat"
+            };
+
+        String[] secret = {
+                "Professor Recipe",
+                "Ancient Chef"
+            };
+
+        String[] ultimate = {
+                "ELYMS"
+            };
+        System.out.println("==== TIME TO GAMBLE ====");    
+        for(int i= 1; i<= 10; i++){
+            int roll = (int)(Math.random() * 1000) + 1;
+
+            System.out.println();
+            System.out.println("Pull #" + i);
+            if(roll == 1000)
+            {
+                int random = (int)(Math.random() * ultimate.length);
+                ultimateCount++;
+                System.out.println("★★★★★ ULTIMATE ★★★★★");
+                System.out.println("You Pulled: " + ultimate[random]);
+            }
+            else if(roll >= 980)
+            {
+                int random = (int)(Math.random() * secret.length);
+                secretCount++;
+                System.out.println("★★★★ SECRET RARE ★★★★");
+                System.out.println("You Pulled: " + secret[random]);
+            }
+            else if(roll >= 900)
+            {
+                int random = (int)(Math.random() * legendary.length);
+                legendaryCount++;
+                System.out.println("★★★ LEGENDARY ★★★");
+                System.out.println("You Pulled: " + legendary[random]);
+            }
+            else if(roll >= 700)
+            {
+                int random = (int)(Math.random() * rare.length);
+                rareCount++;
+                System.out.println("★★ RARE ★★");
+                System.out.println("You Pulled: " + rare[random]);
+            }
+            else
+            {
+                int random = (int)(Math.random() * common.length);
+                commonCount++;
+                System.out.println("★ COMMON ★");
+                System.out.println("You Pulled: " + common[random]);
+            }
+        }
+        System.out.println();
+        System.out.println("==== END OF 10 PULL ====");
+        System.out.println();
+        System.out.println("===== RESULTS =====");
+        System.out.println("Common: " + commonCount);
+        System.out.println("Rare: " + rareCount);
+        System.out.println("Legendary: " + legendaryCount);
+        System.out.println("Secret Rare: " + secretCount);
+        System.out.println("Ultimate: " + ultimateCount);
+    }
+
+    public void rockPaperScissor()
+    {
+        System.out.println("Nene: Hehe~ There is No Way I'm Going to Lose");
+        System.out.println();
+        System.out.println("System: Chose your weapon");
+        System.out.println("1. Rock");
+        System.out.println("2. Paper");
+        System.out.println("3. Scissor");
+
+        int player = scanner.nextInt();
+        scanner.nextLine();
+
+        int nene = (int)(Math.random() * 3) + 1;
+
+        System.out.println();
+
+        switch(nene)
+        {
+            case 1:
+                System.out.println("System: Nene chose Rock");
+                break;
+
+            case 2:
+                System.out.println("System: Nene chose Paper");
+                break;
+
+            case 3:
+                System.out.println("System: Nene chose Scissor");
+                break;
+        }
+
+        if(player == nene)
+        {
+            System.out.println("System: It's a Draw!");
+            System.out.println("Nene: Pffff That's just luck");
+        }
+        else if(
+        (player == 1 && nene == 3) ||
+        (player == 2 && nene == 1) ||
+        (player == 3 && nene == 2)
+        )
+        {
+            System.out.println("System: You Win!");
+            System.out.println("Nene: WHAT NO WAY!");
+        }
+        else
+        {
+            System.out.println("System: Nene Wins!");
+            System.out.println("Nene: ふふふ、ねねの勝ちだね～ GG EZ!");
+        }
+    }
+
     public void IWANTSUPPORTFROMNENE(){
         boolean finished = false;
         Welcome();
