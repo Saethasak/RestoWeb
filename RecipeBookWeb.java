@@ -1,9 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Random;
-import java.util.Iterator;
 public class RecipeBookWeb{
     private String title;
     private String detail;
@@ -15,12 +13,6 @@ public class RecipeBookWeb{
     private ArrayList<Recipe>recipeBook;
     public static boolean welcomeTab = false;
 
-    private static Scanner reader;
-    private static HashMap<String, String> responseMap;
-    private static ArrayList<String> defaultResponses;
-    private static Random randomGenerator;
-    private static ArrayList<String> exitResponses;
-
     // RecipeBookWeb Initiate Title, Detail, RecipeBook<>, Ingredients<>, Tags<>
     public RecipeBookWeb(){
         scanner = new Scanner(System.in);
@@ -30,10 +22,6 @@ public class RecipeBookWeb{
         ingredients = new ArrayList();
         tags = new ArrayList();
         howToPlayAndWelcome();
-        responseMap = new HashMap<>();
-        defaultResponses = new ArrayList<>();
-        randomGenerator = new Random();
-        exitResponses = new ArrayList<>();
     }
     // Getter Title
     public String getTitle(){
@@ -822,24 +810,24 @@ public class RecipeBookWeb{
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 8){
+        while(choice != 0){
             System.out.println();
             Welcome();
-            System.out.println("1: Ughh I got a Issue!");
+            System.out.println("1: Tell me more about you Nene");
             System.out.println("2: Bluh Blah Blah Blaaaah!");
             System.out.println("3: Fetch me the Memory Adress of my Recipe and give me an Example!");
             System.out.println("4: Ding Dong Ding Dong Gamble Time!");
             System.out.println("5: CAT THERAPY");
             System.out.println("6: I have a Gift for u");
             System.out.println("7: Let's Play Rock Paper Scissor");
-            System.out.println("8:  Bye Nene");
+            System.out.println("0:  Bye Nene");
 
             choice = scanner.nextInt();
             scanner.nextLine();
 
             switch(choice){
                 case 1:
-                    neneBug();
+                    System.out.println("Well I'm Nene Lee a fellow assistant of the RecipeBookWeb");
                     break;
 
                 case 2:
@@ -853,16 +841,16 @@ public class RecipeBookWeb{
                     dingDongDingDongGambleTime();
                     break;    
                 case 5:
-                    System.out.println("Goodbye");
+                    cat();
                     break;
                 case 6:
-                    System.out.println("Goodbye");
+                    gift();
                     break; 
                 case 7:
                     rockPaperScissor();
                     break; 
-                case 8:
-                    System.out.println("Byeeeee");
+                case 0:
+                    randomGoodbye();
                     break; 
                 default:
                     System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
@@ -872,12 +860,12 @@ public class RecipeBookWeb{
         }
 
     }
-
+    //The Bug Interface
     public void neneBug(){
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 6){
+        while(choice != 0){
             System.out.println();
             System.out.println("Wait, an Issue!? How can I help you?");
             System.out.println("1: Ughh I add a Recipe but when I search the Web can't find the Recipe");
@@ -885,7 +873,8 @@ public class RecipeBookWeb{
             System.out.println("3: The web has a Bug");
             System.out.println("4: The web is Glitching!");
             System.out.println("5: EVERYTHING!");
-            System.out.println("6:  Bye Nene");
+            System.out.println("6: Help me find the memory Adress of my Recipe");
+            System.out.println("0:  Bye Nene");
 
             choice = scanner.nextInt();
             scanner.nextLine();
@@ -909,8 +898,10 @@ public class RecipeBookWeb{
                     System.out.println("eh EVERYTHING!? Be more specific so I can help you from your understanding");
                     break;
                 case 6:
-                    System.out.println("Goodbye");
-                    break;  
+                    fetchMemoryAdress();
+                    break;
+                case 0: 
+                    randomGoodbye();
                 default:
                     System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
                     break;
@@ -919,7 +910,7 @@ public class RecipeBookWeb{
         }
 
     }
-
+    //Randomnize Message of Nene to fill Blah Blah Blah
     public void randomBlahBlah()
     {
         int random = (int)(Math.random() * 5);
@@ -947,7 +938,35 @@ public class RecipeBookWeb{
                 break;
         }
     }
+    //When Nene interface do a Goodbye 
+    public void randomGoodbye(){
+        int random = (int)(Math.random() * 5);
 
+        switch(random)
+        {
+            case 0:
+                System.out.println("If you need more help, contact me anytime. Bye bye");
+                break;
+
+            case 1:
+                System.out.println("It's been nice talking to you have a wonderful day byee");
+                break;
+
+            case 2:
+                System.out.println("Feel free to use our support system anytime. Goodbye.");
+                break;
+
+            case 3:
+                System.out.println("If you ever have more issues, feel free to contact me Nene Lee again. Bye!");
+                break;
+
+            case 4:
+                System.out.println("Thank you for using our support system. Goodbye!");
+                break;
+        }
+
+    }
+    //Able to fetch Memory address from a Recipe or get ToString()
     public void fetchMemoryAdress(){
         System.out.println("Nya~ ha~ ha~ Please enter an existing Recipe Title and let me access the Memory Adress");
         String title = scanner.nextLine();
@@ -974,6 +993,7 @@ public class RecipeBookWeb{
 
         if(answer.equalsIgnoreCase("y"))
         {
+            System.out.println("Now Recipe Object, fetch me youre memory address");
             System.out.println(
                 foundRecipe.getClass().getName()
                 + "@"
@@ -984,10 +1004,11 @@ public class RecipeBookWeb{
         }
         else
         {
+            //For toString
             System.out.println(foundRecipe);
         }
     }
-
+    //Gambling Mechanics to see Nene
     public void dingDongDingDongGambleTime()
     {
         int commonCount = 0;
@@ -996,12 +1017,12 @@ public class RecipeBookWeb{
         int secretCount = 0;
         int ultimateCount = 0;
         String[] common = {
-                "Live Nene",
-                "Tyrannical Tyron",
-                "Thomas Lightbringer",
+                "YumYum Nene the Waitress",
+                "YumYum Tyron the Cook",
+                "FoodCrafter Thomas the Lightbringer",
                 "Vii Vision",
-                "DracoSalyer",
-                "Lost Ingredient",
+                "YumYum Neko Nii the Mascot",
+                "Nexus",
                 "Kitchen Ghost",
                 "Intern Cook"
             };
@@ -1018,12 +1039,12 @@ public class RecipeBookWeb{
                 "Chef Nene",
                 "Debug Dragon",
                 "Recipe King",
-                "Golden Cat"
+                "StarStruck KaleidoSerpent the Knowledge of FoodCrafter"
             };
 
         String[] secret = {
-                "Professor Recipe",
-                "Ancient Chef"
+                "Amagia the Scarlett FoodCrafter of the Divine Arms",
+                "YumYum Omegastar the Oblivion CakeBomb Dragon"
             };
 
         String[] ultimate = {
@@ -1081,7 +1102,7 @@ public class RecipeBookWeb{
         System.out.println("Secret Rare: " + secretCount);
         System.out.println("Ultimate: " + ultimateCount);
     }
-
+    //Able to play Rock Paper Scissor With Nene
     public void rockPaperScissor()
     {
         System.out.println("Nene: Hehe~ There is No Way I'm Going to Lose");
@@ -1133,84 +1154,105 @@ public class RecipeBookWeb{
             System.out.println("Nene: ふふふ、ねねの勝ちだね～ GG EZ!");
         }
     }
-
-    public void IWANTSUPPORTFROMNENE(){
-        boolean finished = false;
-        Welcome();
-        while(!finished){
-            HashSet<String> input = getInput();
-            if(input.contains("goodbye")){
-                finished = true;
-            }
-            else {
-                String response = generateResponse(input);
-                System.out.println(response);
-            }
-        }
-        Goodbye();
-    }
-
+    //Able to welcome User from Nene Interface
     private static void Welcome(){
         System.out.println("Welcome to our support system, Nene!");
         System.out.println(" ");
         System.out.println("Please tell us what issue you are experiencing.");
         System.out.println("If you wish to exit, type goodbye");
     }
+    //Able to gift 
+    public void gift(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
 
-    private static String Goodbye(){
-        return pickExitResponses();
-    }
+        while(choice != 0){
+            System.out.println();
+            System.out.println("Oh wow a Gift for me");
+            System.out.println("1: Gift 1");
+            System.out.println("2: Gift 2");
+            System.out.println("3: Gift 3");
+            System.out.println("4: Gift 4");
+            System.out.println("5: Gift 5");
+            System.out.println("0:  Bye Nene");
 
-    private static void fillExitResponses(){
-        exitResponses.add("Thank you for using our support system. Goodbye!");
-        exitResponses.add("Feel free to use our support system anytime. Goodbye.");
-        exitResponses.add("If you ever have issues, feel free to contact Nene again. Bye!");
-    }
+            choice = scanner.nextInt();
+            scanner.nextLine();
 
-    private static HashSet<String> getInput(){
-        String inputLine = reader.nextLine().trim().toLowerCase();
-        Scanner splitter = new Scanner(inputLine);
-        HashSet<String> words = new HashSet<>();
-        while(splitter.hasNext()){
-            words.add(splitter.next());
-        }
-        return words;
-    }
+            switch(choice){
+                case 1:
+                    System.out.println("");
+                    break;
 
-    private static String generateResponse(HashSet<String> words){
-        for (String word : words){
-            String response = responseMap.get(word);
-            if(response != null){
-                return response;
+                case 2:
+                    System.out.println("");
+                    break;
+
+                case 3:
+                    System.out.println("");
+                    break;
+                case 4:
+                    System.out.println("");
+                    break;    
+                case 5:
+                    System.out.println("");
+                    break;
+                case 0: 
+                    randomGoodbye();
+                default:
+                    System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
+                    break;
             }
+
         }
-        return pickDefaultResponse();
-    }
 
-    private static void fillResponseMap(){
-        responseMap.put("crash","The crash may have been a problem on your side. Try refreshing the page.");
-        responseMap.put("slow","It may be due to your hardware. Make sure to close background apps that may be the cause of the program running slowly.");
-        responseMap.put("bug","We are actively trying to solve any potential bugs. Thank you for lettign us know.");
-        responseMap.put("crashes","The crashes may have been a problem on your side. Try refreshing the page. If crashes continue, close the website and reopen it.");
-        responseMap.put("start","There are instructions on how to use this website in the README. Please read it if you are having trouble with entering the website.");
-        responseMap.put("use","Using the website should be fairly easy. Input the number of the function you'd like to use and follow the instruction(s).");
-    }
 
-    private static void fillDefaultResponses(){
-        defaultResponses.add("We've never heard of that problem, we will look into it.");
-        defaultResponses.add("Unfortunately, we're unsure on how to solve this problem. We are working on it.");
-        defaultResponses.add("Our system was unaware of this issue. We will take it into consideration for future updates.");
-        defaultResponses.add("I'm unsure on how to help you. We will try to fix the problem you are having.");
-        defaultResponses.add("Currently, I cannot help you with that. If you have any other issues, feel free to ask us a question.");
     }
+    //Able to interact with the Cat
+    public void cat(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
 
-    private static String pickDefaultResponse(){
-        int index = randomGenerator.nextInt(defaultResponses.size());
-        return defaultResponses.get(index);
-    }
+        while(choice != 0){
+            System.out.println();
+            System.out.println("Oh wow a Gift for me");
+            System.out.println("1: Gift 1");
+            System.out.println("2: Gift 2");
+            System.out.println("3: Gift 3");
+            System.out.println("4: Gift 4");
+            System.out.println("5: Gift 5");
+            System.out.println("0:  Bye Nene");
 
-    private static String pickExitResponses(){
-        int index = randomGenerator.nextInt(exitResponses.size());
-        return exitResponses.get(index);
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch(choice){
+                case 1:
+                    System.out.println("");
+                    break;
+
+                case 2:
+                    System.out.println("");
+                    break;
+
+                case 3:
+                    System.out.println("");
+                    break;
+                case 4:
+                    System.out.println("");
+                    break;    
+                case 5:
+                    System.out.println("");
+                    break;
+                case 0: 
+                    randomGoodbye();
+                default:
+                    System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
+                    break;
+            }
+
+        }
+
+
     }
 }

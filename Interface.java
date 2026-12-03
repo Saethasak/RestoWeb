@@ -62,7 +62,7 @@ public class Interface
                     break;
                 
                 case 9:
-                    book.neneInterface();
+                    book.neneBug();
                     break;
                     
                 case 0:
@@ -76,6 +76,9 @@ public class Interface
         }
     }
     
+    public void XtraBonusNene(){
+            book.neneInterface();
+    }
     private void printBook(){
         System.out.println();
         System.out.println("Recipe Book Interface");
