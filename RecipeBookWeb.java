@@ -654,14 +654,18 @@ public class RecipeBookWeb{
         System.out.println("Please enter a filter tag or press enter to skip");
         String filterTag = scanner.nextLine();
 
-        boolean foundIngredient = (filterIngredient.isEmpty() ||
-                getIngredients().contains(filterIngredient));
+        for(Recipe recipe : recipeBook){
 
-        boolean foundTag =  filterTag.isEmpty() ||
-            getTags().contains(filterTag);
+            boolean foundIngredient =
+                filterIngredient.isEmpty() ||
+                recipe.getIngredients().contains(filterIngredient);
 
-        for(Recipe recipe: recipeBook){
+            boolean foundTag =
+                filterTag.isEmpty() ||
+                recipe.getTags().contains(filterTag);
+
             if(foundIngredient && foundTag){
+
                 System.out.println(recipe.getRecipeAttribute());
 
                 System.out.println("\nReviews:");
@@ -672,11 +676,8 @@ public class RecipeBookWeb{
                 }
 
                 System.out.println("----------------------------");
-
             }
-
-        }                    
-
+        }
     }
     //The searchrecipe Interface UwU
     public void searchRecipeInterface()
@@ -684,7 +685,7 @@ public class RecipeBookWeb{
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 3){
+        while(choice != 0){
             System.out.println();
             System.out.println("Welcome to the search bar");
             System.out.println("Please enter the name of the recipe you wish to search");
@@ -1206,7 +1207,6 @@ public class RecipeBookWeb{
 
         }
 
-
     }
     //Able to interact with the Cat
     public void cat(){
@@ -1252,7 +1252,6 @@ public class RecipeBookWeb{
             }
 
         }
-
 
     }
 }
