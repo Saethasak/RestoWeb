@@ -362,7 +362,7 @@ public class RecipeBookWeb{
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice !=3){
+        while(choice !=0){
             System.out.println("Welcome to the Creation User Message");
             System.out.println("Please enter the nae of the user you wish to create");
             System.out.println("1. Create Normal User");
@@ -394,13 +394,13 @@ public class RecipeBookWeb{
         int choice = -1;
         scanner = new Scanner(System.in);
 
-        while(choice != 3){
+        while(choice != 0){
             System.out.println();
             System.out.println("Welcome to the search bar");
             System.out.println("Please enter the name of the recipe you wish to search");
             System.out.println("1. Find a recipe");
             System.out.println("2. Search review of a recipe");
-            System.out.println("3. Exit");
+            System.out.println("0. Exit");
 
             choice = scanner.nextInt();
             scanner.nextLine();
