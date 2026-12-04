@@ -994,7 +994,7 @@ public class RecipeBookWeb{
 
         if(answer.equalsIgnoreCase("y"))
         {
-            System.out.println("Now Recipe Object, fetch me youre memory address");
+            System.out.println("Now Recipe Object, fetch me your memory address");
             System.out.println(
                 foundRecipe.getClass().getName()
                 + "@"
@@ -1200,6 +1200,7 @@ public class RecipeBookWeb{
                     break;
                 case 0: 
                     randomGoodbye();
+                    break;
                 default:
                     System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
                     break;
