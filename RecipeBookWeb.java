@@ -1169,12 +1169,12 @@ public class RecipeBookWeb{
 
         while(choice != 0){
             System.out.println();
-            System.out.println("Oh wow a Gift for me");
-            System.out.println("1: Gift 1");
-            System.out.println("2: Gift 2");
-            System.out.println("3: Gift 3");
-            System.out.println("4: Gift 4");
-            System.out.println("5: Gift 5");
+            System.out.println("Oh wow a Gift for me?");
+            System.out.println("1: Anime Action Figure");
+            System.out.println("2: Crochet");
+            System.out.println("3: Recipe");
+            System.out.println("4: Cat Food");
+            System.out.println("5: Debug Duck Plushie");
             System.out.println("0:  Bye Nene");
 
             choice = scanner.nextInt();
@@ -1182,21 +1182,21 @@ public class RecipeBookWeb{
 
             switch(choice){
                 case 1:
-                    System.out.println("");
+                    System.out.println("OMG YES! this is EXACTLY what I need for my Action Figure Collection! Thank Youu~");
                     break;
 
                 case 2:
-                    System.out.println("");
+                    System.out.println("A WHAT?! You made this crochet yourself?! I'm putting it right beside my desk. Thank you!");
                     break;
 
                 case 3:
-                    System.out.println("");
+                    System.out.println("A recipe?! Hehe~ I'll add this to my secret collection of favorite dishes." );
                     break;
                 case 4:
-                    System.out.println("");
+                    System.out.println("Mr. Whiskers is going to LOVE this. You're officially his favorite human now.");
                     break;    
                 case 5:
-                    System.out.println("");
+                    System.out.println("Oh my god..... This might be the source to DEBUG ALL MY CODES!");
                     break;
                 case 0: 
                     randomGoodbye();
@@ -1215,12 +1215,12 @@ public class RecipeBookWeb{
 
         while(choice != 0){
             System.out.println();
-            System.out.println("Oh wow a Gift for me");
-            System.out.println("1: Gift 1");
-            System.out.println("2: Gift 2");
-            System.out.println("3: Gift 3");
-            System.out.println("4: Gift 4");
-            System.out.println("5: Gift 5");
+            System.out.println("Nene: Look, it's Mr. Whiskers! What do you want to do with him?");
+            System.out.println("1: Pat Mr. Whiskers");
+            System.out.println("2: Feed Mr. Whiskers");
+            System.out.println("3: Play with Mr. Whiskers");
+            System.out.println("4: Hug Mr. Whiskers");
+            System.out.println("5: Meow");
             System.out.println("0:  Bye Nene");
 
             choice = scanner.nextInt();
@@ -1228,24 +1228,88 @@ public class RecipeBookWeb{
 
             switch(choice){
                 case 1:
-                    System.out.println("");
+                    int random1 = (int)(Math.random() * 3);
+
+                    switch(random1){
+                        case 0:
+                            System.out.println("Mr. Whiskers: Purrrrrrrrrrrr~");
+                            break;
+                        case 1:
+                            System.out.println("System: Mr. Whiskers attack your leg instead");
+                            break;
+                        case 2:
+                            System.out.println("System: Mr. Whiskers doesn't want to be patted right now");
+                            break;
+                    }
                     break;
 
                 case 2:
-                    System.out.println("");
+                    int random2 = (int)(Math.random() * 3);
+
+                    switch(random2){
+                        case 0:
+                            System.out.println("Mr. Whiskers: Om nom nom");
+                            break;
+                        case 1:
+                            System.out.println("System: Mr. Whiskers is not hungry right now");
+                            break;
+                        case 2:
+                            System.out.println("Mr. Whiskers: NOM NOM NOM!");
+                            break;
+                    }
                     break;
 
                 case 3:
-                    System.out.println("");
+                    int random3 = (int)(Math.random() * 3);
+
+                    switch(random3){
+                        case 0:
+                            System.out.println("System: Mr. Whiskers catches the toy mouse!");
+                            break;
+                        case 1:
+                            System.out.println("System: Mr. Whiskers ignores the toy completely");
+                            break;
+                        case 2:
+                            System.out.println("System: Mr. Whiskers attacks your shoelaces instead");
+                            break;
+                    }
                     break;
                 case 4:
-                    System.out.println("");
+                    int random4 = (int)(Math.random() * 3);
+
+                    switch(random4){
+                        case 0:
+                            System.out.println("Mr. Whiskers: Purrrrrrrrrrrr~");
+                            break;
+                        case 1:
+                            System.out.println("System: Mr. Whiskers attack your leg instead");
+                            break;
+                        case 2:
+                            System.out.println("System: Mr. Whiskers doesn't want to be hug right now");
+                            break;
+                    }
                     break;    
                 case 5:
-                    System.out.println("");
+                    int random5 = (int)(Math.random() * 4);
+
+                    switch(random5){
+                        case 0:
+                            System.out.println("Mr. Whiskers: Meow :3");
+                            break;
+                        case 1:
+                            System.out.println("Mr. Whiskers: Mrrrp?");
+                            break;
+                        case 2:
+                            System.out.println("System: Mr. Whiskers stares into your soul.");
+                            break;
+                        case 3:
+                            System.out.println("System: Mr. Whiskers ignores you completely.");
+                            break;
+                    }
                     break;
                 case 0: 
-                    randomGoodbye();
+                    System.out.println("System: Mr. Whiskers is taking a nap");
+                    break;
                 default:
                     System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
                     break;
