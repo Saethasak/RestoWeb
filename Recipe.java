@@ -1,9 +1,11 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.HashSet;
 public class Recipe {
     private String title;
     private String detail;
     private Scanner scanner;
+    private static Scanner staticScanner;
     private ArrayList<User>users;
     private int servings;
     private ArrayList<Double>amounts;
@@ -21,6 +23,8 @@ public class Recipe {
         users = new ArrayList();
         amounts = new ArrayList();
         measurements = new ArrayList();
+        scanner = new Scanner(System.in);
+        staticScanner = new Scanner(System.in);
     }
     //getter Title
     public String getTitle(){
@@ -161,5 +165,35 @@ public class Recipe {
     public String toString()
     {
         return getRecipeAttribute();
+    }
+
+    public static void nenePractice1(){
+        System.out.println("He~He~ Let's understand equals()! by using A Hashset name recipeSet storing Recipe!");
+        System.out.println("Oh ho~ ho~ we created a new Recipe(String Cake");
+        System.out.println("And new Recipe(String Ramen)");
+        System.out.println("Objectif: Found existing name");
+        HashSet<Recipe> recipeSet =
+            new HashSet<Recipe>();
+
+        Recipe recipe1 = new Recipe( "Cake", "Sweet Dessert", 4);
+        Recipe recipe2 = new Recipe("Ramen","Delicious Texture", 1);
+
+        recipeSet.add(recipe1);
+        recipeSet.add(recipe2);
+        System.out.println("Please enter a title to search:");
+        boolean found = false;
+        String title = staticScanner.nextLine();
+        for(Recipe recipe: recipeSet){
+            if(recipe.getTitle().equals(title)){
+                found = true;
+                System.out.println("Mhm~! " + title + " is found! by using getTitle() -> equals() method!");
+            }
+            break;
+        }
+        if(!found){
+            System.out.println("Mmmph~! " + title + " is not found! by using getTitle() -> equals() method!");
+        }
+        System.out.println("Hehe! Notice how this is HashSet if we add another Object Name recipe1 it would simply ignore it");
+        System.out.println("He~ he~ did you know contains() compares objects while our search used getTitle().equals() to compare Strings.");
     }
 }

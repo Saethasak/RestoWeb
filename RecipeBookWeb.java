@@ -816,7 +816,7 @@ public class RecipeBookWeb{
             Welcome();
             System.out.println("1: Tell me more about you Nene");
             System.out.println("2: Bluh Blah Blah Blaaaah!");
-            System.out.println("3: Fetch me the Memory Adress of my Recipe and give me an Example!");
+            System.out.println("3: I want to study more the RestoWeb project");
             System.out.println("4: Ding Dong Ding Dong Gamble Time!");
             System.out.println("5: CAT THERAPY");
             System.out.println("6: I have a Gift for u");
@@ -836,7 +836,7 @@ public class RecipeBookWeb{
                     break;
 
                 case 3:
-                    fetchMemoryAdress();
+                    neneStudy();
                     break;
                 case 4:
                     dingDongDingDongGambleTime();
@@ -874,7 +874,7 @@ public class RecipeBookWeb{
             System.out.println("3: The web has a Bug");
             System.out.println("4: The web is Glitching!");
             System.out.println("5: EVERYTHING!");
-            System.out.println("6: Help me find the memory Adress of my Recipe");
+            System.out.println("6: What happens if Recipe has toString() through the Web?");
             System.out.println("0:  Bye Nene");
 
             choice = scanner.nextInt();
@@ -899,7 +899,7 @@ public class RecipeBookWeb{
                     System.out.println("eh EVERYTHING!? Be more specific so I can help you from your understanding");
                     break;
                 case 6:
-                    fetchMemoryAdress();
+                    fetchRecipeToString();
                     break;
                 case 0: 
                     randomGoodbye();
@@ -910,6 +910,36 @@ public class RecipeBookWeb{
 
         }
 
+    }
+    public void neneStudy(){
+        int choice = -1;
+        scanner = new Scanner(System.in);
+        
+        while(choice !=0){
+            System.out.println();
+            System.out.println("How can help you by understanding about the RestoWeb Project?");
+            System.out.println("1: Give me an Example of Recipe Class using the Equals method through Recipe Class");
+            System.out.println("2: Give me an Example of User Class using the Equals method through User Class");
+            System.out.println("3: Give me an Example of Premium User Class using the Equals method through PremiumUser Class");
+            System.out.println("0:  Bye Nene");
+            
+            choice = scanner.nextInt();
+            scanner.nextLine();
+            
+            switch(choice){
+            case 1:
+                Recipe.nenePractice1();
+            case 2:
+                User.nenePractice2();
+            case 3:
+                PremiumUser.nenePractice3();
+            case 0:
+                randomGoodbye();
+            default:
+                System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
+            
+            }
+        }
     }
     //Randomnize Message of Nene to fill Blah Blah Blah
     public void randomBlahBlah()
@@ -968,8 +998,8 @@ public class RecipeBookWeb{
 
     }
     //Able to fetch Memory address from a Recipe or get ToString()
-    public void fetchMemoryAdress(){
-        System.out.println("Nya~ ha~ ha~ Please enter an existing Recipe Title and let me access the Memory Adress");
+    public void fetchRecipeToString(){
+        System.out.println("We will be looping through Recipe in recipeBook, until recipe.getTitle().equals(title);");
         String title = scanner.nextLine();
 
         Recipe foundRecipe = null;
@@ -982,32 +1012,13 @@ public class RecipeBookWeb{
         }
 
         if(foundRecipe == null) {
-            System.out.println("Recipe not found");
+            System.out.println("Oops~! Recipe not found, be sure to make a Recipe through the Interface and come back once you have it");
             return;
         }
-
-        System.out.println(
-            "Would you like to see the mysterious object reference? (y/n)"
-        );
-
-        String answer = scanner.nextLine();
-
-        if(answer.equalsIgnoreCase("y"))
-        {
-            System.out.println("Now Recipe Object, fetch me your memory address");
-            System.out.println(
-                foundRecipe.getClass().getName()
-                + "@"
-                + Integer.toHexString(
-                    System.identityHashCode(foundRecipe)
-                )
-            );
-        }
-        else
-        {
-            //For toString
-            System.out.println(foundRecipe);
-        }
+        
+        System.out.println("Now Recipe Object, activate the override toString()!");
+        System.out.println(foundRecipe);
+        System.out.println("You know... foundRecipe has already a toString attach to the print, so it's initial is showing the memory address like @Recipe12224");
     }
     //Gambling Mechanics to see Nene
     public void dingDongDingDongGambleTime()
