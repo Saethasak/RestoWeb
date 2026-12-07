@@ -5,7 +5,7 @@ public class Recipe {
     private String title;
     private String detail;
     private Scanner scanner;
-    private static Scanner staticScanner;
+    private static Scanner staticScannerforNene;
     private ArrayList<User>users;
     private int servings;
     private ArrayList<Double>amounts;
@@ -24,7 +24,7 @@ public class Recipe {
         amounts = new ArrayList();
         measurements = new ArrayList();
         scanner = new Scanner(System.in);
-        staticScanner = new Scanner(System.in);
+        staticScannerforNene = new Scanner(System.in);
     }
     //getter Title
     public String getTitle(){
@@ -182,7 +182,7 @@ public class Recipe {
         recipeSet.add(recipe2);
         System.out.println("Please enter a title to search:");
         boolean found = false;
-        String title = staticScanner.nextLine();
+        String title = staticScannerforNene.nextLine();
         for(Recipe recipe: recipeSet){
             if(recipe.getTitle().equals(title)){
                 found = true;

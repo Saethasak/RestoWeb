@@ -903,6 +903,7 @@ public class RecipeBookWeb{
                     break;
                 case 0: 
                     randomGoodbye();
+                    break;
                 default:
                     System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
                     break;
@@ -935,6 +936,7 @@ public class RecipeBookWeb{
                 PremiumUser.nenePractice3();
             case 0:
                 randomGoodbye();
+                break;
             default:
                 System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
             
