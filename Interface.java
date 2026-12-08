@@ -91,7 +91,5 @@ public class Interface
         book.neneInterface();
     }
     
-    public void guideDisplay(){
-        
-    }
+    
 }
