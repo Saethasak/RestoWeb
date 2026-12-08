@@ -16,6 +16,10 @@ create your own recipes, view your recipes, search for others and more. There ar
 multiple opportunities within this project. The only requirement is that you use 
 your creativity. 
 
+**WARNING**
+The RestoWeb is still in it's debute, meaning it is expected to witness or 
+encounter any bugs/glitches. 
+
 -------------------HOW TO PLAY--------------------------
 
 How to play is simple once running the run() method it will print out the interface
