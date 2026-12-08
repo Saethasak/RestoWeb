@@ -645,7 +645,7 @@ public class RecipeBookWeb{
         switch(choice)
         {
             case 1:
-                
+
                 for(int i = 0; i < results.size() - 1; i++)
                 {
                     for(int j = 0; j < results.size() - 1 - i; j++)
@@ -662,7 +662,7 @@ public class RecipeBookWeb{
                 break;
 
             case 2:
-                
+
                 for(int i = 0; i < results.size() - 1; i++)
                 {
                     for(int j = 0; j < results.size() - 1 - i; j++)
@@ -803,16 +803,37 @@ public class RecipeBookWeb{
     //How to Play once the System Launch
     public void howToPlayAndWelcome(){
         if(welcomeTab == false){
-            System.out.println("Welcome Internet Traveler :3 \n\n");
-
-            String author = "Author: Tyron, Thomas and Vicky";
-            String date = "Date: November 24, 2026";
-            String desc = "Desc: This virtual recipe book will allow you to discover new delicacies to discover and enjoy!";
-
-            System.out.println(author + "\n" + date + "\n" + desc);
+            System.out.println("Hello Internet Traveler!");
+            System.out.println();
+            System.out.println();
+            System.out.println("This project introduces new topic such as Inheritance , Case, switch, break and bonus such as do loop and random on the extra");
+            System.out.println("The Project RestoWeb/RecipeBookWeb (November 24 2026) is introduced by the Vanier Students, Tyron, Thomas and Vicky. \nIt is a way to figure out the best cases on how to make a RecipeBook Website for the LIA");
+            System.out.println("How to play is simple once running the run() method it will print out the interface and its number.");
+            System.out.println("You can first type 4 to create a Recipe, the Terminal will ask you on how to proceed such as text, number and etc.");
+            System.out.println("The rest of the project it is you to discover the unknowns of the website, are you ready?");
             welcomeTab = true;
         }
     }
+
+    public String welcomeAppearAgain()
+    {
+        return "Hello Internet Traveler!\n\n"
+        + "This project introduces new topics such as Inheritance, "
+        + "case, switch, break and bonus topics such as do loops "
+        + "and random on the extra.\n\n"
+        + "The Project RestoWeb/RecipeBookWeb (November 24 2026) "
+        + "was introduced by the Vanier students Tyron, Thomas "
+        + "and Vicky.\n"
+        + "It is a way to figure out the best cases on how to make "
+        + "a RecipeBook website for the LIA.\n\n"
+        + "How to play is simple. Once running the run() method "
+        + "it will print out the interface and its number.\n"
+        + "You can first type 4 to create a Recipe. The terminal "
+        + "will ask you how to proceed such as text, number, etc.\n"
+        + "The rest of the project is for you to discover. "
+        + "Are you ready?";
+    }
+
     //Just Extra
 
     public void neneInterface(){
@@ -878,7 +899,7 @@ public class RecipeBookWeb{
             System.out.println();
             System.out.println("Wait, an Issue!? How can I help you?");
             System.out.println("1: Ughh I add a Recipe but when I search the Web can't find the Recipe");
-            System.out.println("2: Can you print me the Start that has how to play, I can't find the Interface to show it?");
+            System.out.println("2: Can you print me the Start menu, I can't find the Interface to show it?");
             System.out.println("3: The web has a Bug");
             System.out.println("4: The web is Glitching!");
             System.out.println("5: EVERYTHING!");
@@ -894,7 +915,7 @@ public class RecipeBookWeb{
                     break;
 
                 case 2:
-                    System.out.println(" Heh Sure do! \n \n Welcome Internet Traveler :3 \n\n Author: Tyron, Thomas and Vicky\n Date: November 24, 2026 \n Desc: This virtual recipe book will allow you to discover new delicacies to discover and enjoy!");
+                    System.out.println(" Heh Sure do! \n" + welcomeAppearAgain());
                     break;
 
                 case 3:

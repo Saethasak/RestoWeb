@@ -90,5 +90,8 @@ public class Interface
     public void xtraBonusNene(){
         book.neneInterface();
     }
-
+    
+    public void guideDisplay(){
+        
+    }
 }
