@@ -87,7 +87,7 @@ public class Interface
         }
     }
 
-    public void xtraBonusNene(){
+    private void xtraBonusNene(){
         book.neneInterface();
     }
     
