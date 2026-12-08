@@ -6,7 +6,6 @@ A simple web-like recipe book.
 * How To Use
 * Technology
 * Authors
-* License
 
 ## Information
 The Project RestoWeb is introduced by the Vanier students, Tyron, Thomas and Vicky. It is a way to figure out the best cases on how 
@@ -40,6 +39,3 @@ BlueJ (version 6.0.1) was used to create this project, which runs on Java 21.
 - Thomas Mora Olguin
 
 Developement Period: 2026/11/23 - 2026/12/10
-
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
