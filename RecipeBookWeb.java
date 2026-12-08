@@ -685,7 +685,6 @@ public class RecipeBookWeb{
             default:
                 System.out.println("Invalid Choice");
 
-
         }
         if(results.isEmpty())
         {
@@ -697,8 +696,16 @@ public class RecipeBookWeb{
             {
                 System.out.println(recipe.getRecipeAttribute());
 
-                System.out.println("-------------------");
-            }    
+                System.out.println("\nReviews:");
+
+                for(User user : recipe.getUsers())
+                {
+                    System.out.println(user.getUserAttribute());
+                    System.out.println("-------------------");
+                }
+
+                System.out.println("----------------------------");
+            }
         }
     }
     //The searchrecipe Interface UwU

@@ -187,13 +187,18 @@ public class Recipe {
             if(recipe.getTitle().equals(title)){
                 found = true;
                 System.out.println("Mhm~! " + title + " is found! by using getTitle() -> equals() method!");
+                break;
             }
-            break;
         }
         if(!found){
             System.out.println("Mmmph~! " + title + " is not found! by using getTitle() -> equals() method!");
         }
-        System.out.println("Hehe! Notice how this is HashSet if we add another Object Name recipe1 it would simply ignore it");
-        System.out.println("He~ he~ did you know contains() compares objects while our search used getTitle().equals() to compare Strings.");
+        System.out.println("Hehe~ We searched by comparing recipe titles with String.equals().");
+
+        System.out.println("Notice that we compared Strings returned by getTitle(), not Recipe objects directly.");
+
+        System.out.println("This allows us to find matching recipe names regardless of which Recipe object stores them.");
+
+        System.out.println("Mhm~ HashSet can prevent duplicate objects when equals() and hashCode() are properly overridden.");
     }
 }
