@@ -52,6 +52,22 @@ public class PremiumUser extends User
         System.out.println(user1.equals(user2));
         System.out.println("\nNotice how each User object can provide its own version of getUserAttribute()!");
         System.out.println("Hmm, it seems these users do not share the same reference.");
-        System.out.println("Have you thought of overriding equals()?");
+        System.out.println("But... since we override the built in equals() soo it became true by it's UserName");
+    }
+    //Comparing
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof PremiumUser)) {
+            return false;
+        }
+
+        PremiumUser other = (PremiumUser) obj;
+
+        return this.getUserName().equals(other.getUserName());
     }
 }
