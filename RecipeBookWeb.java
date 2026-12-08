@@ -436,6 +436,7 @@ public class RecipeBookWeb{
 
             default:
                 System.out.println("Invalid Choice");
+                break;
         }
     }
 
@@ -684,6 +685,7 @@ public class RecipeBookWeb{
 
             default:
                 System.out.println("Invalid Choice");
+
 
         }
         if(results.isEmpty())

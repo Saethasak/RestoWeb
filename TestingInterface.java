@@ -11,13 +11,13 @@ import org.junit.jupiter.api.Test;
  * @author  (your name)
  * @version (a version number or a date)
  */
-public class Testing
+public class TestingInterface
 {
     
     /**
      * Default constructor for test class Testing
      */
-    public Testing()
+    public TestingInterface()
     {
         
         

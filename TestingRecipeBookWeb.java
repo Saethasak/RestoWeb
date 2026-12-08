@@ -6,17 +6,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * The test class RecipeAnalyze.
+ * The test class TestingRecipeBookWeb.
  *
  * @author  (your name)
  * @version (a version number or a date)
  */
-public class RecipeAnalyze
+public class TestingRecipeBookWeb
 {
     /**
-     * Default constructor for test class RecipeAnalyze
+     * Default constructor for test class TestingRecipeBookWeb
      */
-    public RecipeAnalyze()
+    public TestingRecipeBookWeb()
     {
     }
 
@@ -41,9 +41,9 @@ public class RecipeAnalyze
     }
 
     @Test
-    public void Recipe()
+    public void RecipeBookWeb()
     {
-        Recipe recipe1 = new Recipe("Buldak", "HAi", 2);
-        recipe1.setTitle("EpicFood");
+        RecipeBookWeb recipeBo1 = new RecipeBookWeb();
+        recipeBo1.createRecipe();
     }
 }
