@@ -38,7 +38,7 @@ public class PremiumUser extends User
         ArrayList<User>userSamples = new ArrayList();
 
         User user1 = new PremiumUser("TheRichGuy", 5, "Amazing!", "[VIP]");
-        PremiumUser user2 = new PremiumUser("TheRichGuy", 1, "Bad!", "[LEGEND]" );
+        PremiumUser user2 = new PremiumUser("TheRichGuy", 5, "Amazing!", "[VIP]" );
 
         userSamples.add(user1);
         userSamples.add(user2);
@@ -49,5 +49,7 @@ public class PremiumUser extends User
 
         System.out.println("\nHehehe~ let's compare the two users! with equals()!");
         System.out.println(user1.equals(user2));
+        System.out.println("Hmm It seems both user don't have the same dont share the same User");
+        System.out.println("Have you thought of overriding equals()?");
     }
 }
