@@ -6,22 +6,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * The test class Testing.
+ * The test class AutomationInterface.
  *
  * @author  (your name)
  * @version (a version number or a date)
  */
-public class TestingInterface
+public class AutomationInterface
 {
-    
     /**
-     * Default constructor for test class Testing
+     * Default constructor for test class AutomationInterface
      */
-    public TestingInterface()
+    public AutomationInterface()
     {
-        
-        
-        
     }
 
     /**
@@ -32,7 +28,6 @@ public class TestingInterface
     @BeforeEach
     public void setUp()
     {
-        
     }
 
     /**
@@ -43,20 +38,12 @@ public class TestingInterface
     @AfterEach
     public void tearDown()
     {
-        
     }
 
     @Test
-    public void Tester()
-    {
-        System.out.println("Test");
-    }
-
-    @Test
-    public void InterfaceTesting()
+    public void Automation()
     {
         Interface interfac1 = new Interface();
         interfac1.run();
     }
 }
-

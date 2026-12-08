@@ -888,7 +888,7 @@ public class RecipeBookWeb{
                     break;
 
                 case 3:
-                    neneStudy();
+                    System.out.println("PlaceHolder");
                     break;
                 case 4:
                     dingDongDingDongGambleTime();
@@ -965,40 +965,7 @@ public class RecipeBookWeb{
 
     }
 
-    public void neneStudy(){
-        int choice = -1;
-        scanner = new Scanner(System.in);
-
-        while(choice !=0){
-            System.out.println();
-            System.out.println("How can help you by understanding about the RestoWeb Project?");
-            System.out.println("1: Give me an Example of Recipe Class using the Equals method through Recipe Class");
-            System.out.println("2: Give me an Example of User Class using the Equals method through User Class");
-            System.out.println("3: Give me an Example of Premium User Class using the Equals method through PremiumUser Class");
-            System.out.println("0:  Bye Nene");
-
-            choice = scanner.nextInt();
-            scanner.nextLine();
-
-            switch(choice){
-                case 1:
-                    Recipe.nenePractice1();
-                    break;
-                case 2:
-                    User.nenePractice2();
-                    break;
-                case 3:
-                    PremiumUser.nenePractice3();
-                    break;
-                case 0:
-                    randomGoodbye();
-                    break;
-                default:
-                    System.out.println("Ah Ah Ah! Invalid choice, please try again and use the numbers displayed above.");
-
-            }
-        }
-    }
+    
     //Randomnize Message of Nene to fill Blah Blah Blah
     public void randomBlahBlah()
     {
