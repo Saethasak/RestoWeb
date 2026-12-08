@@ -684,8 +684,22 @@ public class RecipeBookWeb{
 
             default:
                 System.out.println("Invalid Choice");
-        }
 
+
+        }
+        if(results.isEmpty())
+        {
+            System.out.println("No recipes found.");
+        }
+        else
+        {
+            for(Recipe recipe : results)
+            {
+                System.out.println(recipe.getRecipeAttribute());
+
+                System.out.println("-------------------");
+            }    
+        }
     }
     //The searchrecipe Interface UwU
     public void searchRecipeInterface()
@@ -697,7 +711,7 @@ public class RecipeBookWeb{
             System.out.println();
             System.out.println("Welcome to the search bar");
             System.out.println("Please enter the name of the recipe you wish to search");
-            System.out.println("1. Find a recipe");
+            System.out.println("1. Search Recipe");
             System.out.println("2. Search review of a recipe");
             System.out.println("0. Exit");
 
