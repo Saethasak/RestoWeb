@@ -9,12 +9,12 @@ public class Interface
     {
 
     }
-
+    //Run Main 
     private static void main(String[] args){
         Interface app = new Interface();
         app.run();
     }
-
+    //Alternative way Run Main Web Interface
     public void run()
     {
         int choice = -1;
@@ -86,7 +86,7 @@ public class Interface
             }
         }
     }
-
+    //Run not so important Web Interface Implementation
     private void xtraBonusNene(){
         book.neneInterface();
     }

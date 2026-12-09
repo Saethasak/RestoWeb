@@ -21,6 +21,107 @@ public class RecipeBookWeb{
         recipeBook = new ArrayList();
         ingredients = new ArrayList();
         tags = new ArrayList();
+
+        
+        Recipe hotpot = new Recipe(
+                "Sichuan Hotpot",
+                "Boil broth and cook ingredients together.",
+                4
+            );
+
+        hotpot.addIngredient("Beef Slices");
+        hotpot.addAmount(500.0);
+        hotpot.addMeasurement("g");
+
+        hotpot.addIngredient("Mushrooms");
+        hotpot.addAmount(200.0);
+        hotpot.addMeasurement("g");
+
+        hotpot.addTag("Chinese-Cuisine");
+        hotpot.addTag("Spicy");
+        hotpot.addTag("Trending");
+
+        recipeBook.add(hotpot);
+
+        
+        Recipe milkshake = new Recipe(
+                "Vanilla Milkshake",
+                "Blend all ingredients until smooth.",
+                2
+            );
+
+        milkshake.addIngredient("Milk");
+        milkshake.addAmount(2.0);
+        milkshake.addMeasurement("cups");
+
+        milkshake.addIngredient("Ice Cream");
+        milkshake.addAmount(3.0);
+        milkshake.addMeasurement("scoops");
+
+        milkshake.addTag("Dessert");
+        milkshake.addTag("Drink");
+
+        recipeBook.add(milkshake);
+
+        
+        Recipe brisket = new Recipe(
+                "Smoked Beef Brisket",
+                "Season and slow cook for several hours.",
+                6
+            );
+
+        brisket.addIngredient("Brisket");
+        brisket.addAmount(2.0);
+        brisket.addMeasurement("kg");
+
+        brisket.addTag("BBQ");
+        brisket.addTag("Dinner");
+        brisket.addTag("Trending");
+
+        recipeBook.add(brisket);
+
+        
+        Recipe pizza = new Recipe(
+                "Pepperoni Pizza",
+                "Bake until the dough hardens.",
+                8
+            );
+
+        pizza.addIngredient("Pizza Dough");
+        pizza.addAmount(1.0);
+        pizza.addMeasurement("");
+
+        pizza.addIngredient("Pepperoni");
+        pizza.addAmount(20.0);
+        pizza.addMeasurement("slices");
+
+        pizza.addTag("Fast-Food");
+        pizza.addTag("Italian");
+        pizza.addTag("Popular");
+
+        recipeBook.add(pizza);
+
+        
+        Recipe onion = new Recipe(
+                "Fried Onion Rings",
+                "Deep fry until golden brown.",
+                4
+            );
+
+        onion.addIngredient("Onion");
+        onion.addAmount(3.0);
+        onion.addMeasurement("");
+
+        onion.addIngredient("Flour");
+        onion.addAmount(1.0);
+        onion.addMeasurement("cup");
+
+        onion.addTag("Fast-Food");
+        onion.addTag("Side-Dish");
+        onion.addTag("Crispy");
+
+        recipeBook.add(onion);
+
         howToPlayAndWelcome();
     }
     // Getter Title
@@ -318,7 +419,7 @@ public class RecipeBookWeb{
         foundRecipe.addUser(user);
         System.out.println("User's Comment added sucessfully");
     }
-
+    //AddPremiumUser to Recipe
     public void addPremiumUserInRecipe(){
         System.out.println("Please enter an existing Recipe Title");
         String title = scanner.nextLine();
@@ -357,7 +458,7 @@ public class RecipeBookWeb{
         System.out.println("Premium User's Comment added sucessfully");
 
     }
-
+    //Creating User Interface
     public void addUserInterface(){
         int choice = -1;
         scanner = new Scanner(System.in);
@@ -686,7 +787,6 @@ public class RecipeBookWeb{
             default:
                 System.out.println("Invalid Choice");
 
-
         }
         if(results.isEmpty())
         {
@@ -790,7 +890,7 @@ public class RecipeBookWeb{
         }
 
     }
-    //Delete Recipe By Elyms NTE >,<
+    //Delete Recipe from the RecipeBook
     public void deleteRecipe(){
         System.out.println("Please enter an existing Recipe Title");
         String title = scanner.nextLine();
@@ -837,7 +937,7 @@ public class RecipeBookWeb{
             welcomeTab = true;
         }
     }
-
+    //Welcome screen ReAppear from NeneBug Interaction
     public String welcomeAppearAgain()
     {
         return "Hello Internet Traveler!\n\n"
@@ -965,7 +1065,6 @@ public class RecipeBookWeb{
 
     }
 
-    
     //Randomnize Message of Nene to fill Blah Blah Blah
     public void randomBlahBlah()
     {
@@ -1221,7 +1320,7 @@ public class RecipeBookWeb{
     //Able to welcome User from Nene Interface
     private static void Welcome(){
         System.out.println("Welcome to our support system, Nene!");
-        System.out.println(" ");
+        System.out.println();
         System.out.println("Please tell us what issue you are experiencing.");
         System.out.println("If you wish to exit, type goodbye");
     }
